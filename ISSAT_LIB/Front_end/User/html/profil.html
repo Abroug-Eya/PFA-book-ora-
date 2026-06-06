@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblio | Profil</title>
+    <link rel="stylesheet" href="../css/profil.css" />
+  </head>
+  <body class="page-profil">
+    <div class="layout-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-logo">IB</div>
+          <div>
+            <h1>Biblio</h1>
+            <p>Bibliotheque universitaire</p>
+          </div>
+        </div>
+        <button id="logoutButton" class="btn btn-outline" type="button">
+          Deconnexion
+        </button>
+      </header>
+
+      <div class="dashboard">
+        <aside class="sidebar">
+          <section class="user-card">
+            <div id="avatarInitials" class="avatar">IB</div>
+            <h2 id="sidebarFullName">Nom Prenom</h2>
+            <p id="sidebarEmail">email@issat.tn</p>
+            <span id="sidebarProgram" class="user-tag">Informatique - L2</span>
+          </section>
+
+          <nav class="sidebar-nav" aria-label="Navigation du profil">
+            <button
+              class="tab-button active"
+              data-tab="informations"
+              type="button"
+            >
+              Informations
+            </button>
+            <button class="tab-button" data-tab="historique" type="button">
+              Historique
+            </button>
+            <button class="tab-button" data-tab="favoris" type="button">
+              Favoris
+            </button>
+            <button class="tab-button" data-tab="securite" type="button">
+              Securite
+            </button>
+          </nav>
+        </aside>
+
+        <main class="content">
+          <section
+            id="tab-informations"
+            class="tab-panel active"
+            aria-labelledby="Informations"
+          >
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Compte</p>
+                <h2>Informations personnelles</h2>
+              </div>
+              <p class="panel-description">
+                Modifiez vos informations puis enregistrez-les dans la session
+                locale.
+              </p>
+            </div>
+
+            <div id="infoMessage" class="alert hidden" role="status"></div>
+
+            <form id="profileForm" class="form-grid">
+              <label>
+                Prenom
+                <input id="prenom" name="prenom" type="text" required />
+              </label>
+              <label>
+                Nom
+                <input id="nom" name="nom" type="text" required />
+              </label>
+              <label>
+                Email
+                <input id="email" name="email" type="email" required />
+              </label>
+              <label>
+                Telephone
+                <input id="telephone" name="telephone" type="tel" required />
+              </label>
+              <label>
+                Filiere
+                <select id="filiere" name="filiere" required>
+                  <option value="">Choisir une filiere</option>
+                  <option value="Informatique">Informatique</option>
+                  <option value="Reseaux et Telecom">Reseaux et Telecom</option>
+                  <option value="Genie Logiciel">Genie Logiciel</option>
+                  <option value="Intelligence Artificielle">
+                    Intelligence Artificielle
+                  </option>
+                  <option value="Systemes Embarques">Systemes Embarques</option>
+                </select>
+              </label>
+              <label>
+                Niveau
+                <select id="niveau" name="niveau" required>
+                  <option value="">Choisir un niveau</option>
+                  <option value="L1">L1</option>
+                  <option value="L2">L2</option>
+                  <option value="L3">L3</option>
+                  <option value="M1">M1</option>
+                  <option value="M2">M2</option>
+                </select>
+              </label>
+              <label>
+                Date d'inscription
+                <input
+                  id="dateInscription"
+                  name="dateInscription"
+                  type="text"
+                  readonly
+                />
+              </label>
+              <label>
+                Derniere connexion
+                <input
+                  id="derniereConnexion"
+                  name="derniereConnexion"
+                  type="text"
+                  readonly
+                />
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" id="saveProfileBtn">
+                  Enregistrer
+                </button>
+                <button
+                  id="cancelButton"
+                  class="btn btn-secondary"
+                  type="button"
+                >
+                  Annuler
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section
+            id="tab-historique"
+            class="tab-panel"
+            aria-labelledby="Historique"
+          >
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Uploads</p>
+                <h2>Livres uploades</h2>
+              </div>
+              <p class="panel-description">
+                Retrouvez ici uniquement les livres ajoutes par l'utilisateur
+                connecte.
+              </p>
+            </div>
+
+            <p id="emptyUploadsMessage" class="empty-state hidden">
+              Aucun livre uploade pour l'instant
+            </p>
+            <ul id="livres-uploades" class="resource-list"></ul>
+          </section>
+
+          <section id="tab-favoris" class="tab-panel" aria-labelledby="Favoris">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Collection</p>
+                <h2>Vos favoris</h2>
+              </div>
+              <p class="panel-description">
+                Retirez rapidement les documents qui ne vous interessent plus.
+              </p>
+            </div>
+
+            <ul id="favoritesList" class="favorites-list">
+              <li class="favorite-item">
+                <div>
+                  <h3>Guide JavaScript avance</h3>
+                  <p>Livre numerique</p>
+                </div>
+                <button
+                  class="btn btn-danger-outline remove-favorite"
+                  type="button"
+                >
+                  Retirer
+                </button>
+              </li>
+              <li class="favorite-item">
+                <div>
+                  <h3>Exercices corrigees de reseaux</h3>
+                  <p>Support de TD</p>
+                </div>
+                <button
+                  class="btn btn-danger-outline remove-favorite"
+                  type="button"
+                >
+                  Retirer
+                </button>
+              </li>
+              <li class="favorite-item">
+                <div>
+                  <h3>Python pour la data science</h3>
+                  <p>Livre numerique</p>
+                </div>
+                <button
+                  class="btn btn-danger-outline remove-favorite"
+                  type="button"
+                >
+                  Retirer
+                </button>
+              </li>
+              <li class="favorite-item">
+                <div>
+                  <h3>Projet UML et conception</h3>
+                  <p>Dossier de cours</p>
+                </div>
+                <button
+                  class="btn btn-danger-outline remove-favorite"
+                  type="button"
+                >
+                  Retirer
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section
+            id="tab-securite"
+            class="tab-panel"
+            aria-labelledby="Securite"
+          >
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Protection</p>
+                <h2>Securite du compte</h2>
+              </div>
+              <p class="panel-description">
+                Changez votre mot de passe ou supprimez votre session locale.
+              </p>
+            </div>
+
+            <div id="securityMessage" class="alert hidden" role="status"></div>
+
+            <form id="securityForm" class="security-form">
+              <label>
+                Mot de passe actuel
+                <input id="currentPassword" type="password" required />
+              </label>
+              <label>
+                Nouveau mot de passe
+                <input id="newPassword" type="password" required />
+              </label>
+              <label>
+                Confirmation du nouveau mot de passe
+                <input id="confirmPassword" type="password" required />
+              </label>
+              <button class="btn btn-primary" type="submit">
+                Mettre a jour
+              </button>
+            </form>
+
+            <div class="danger-zone">
+              <h3>Zone danger</h3>
+              <p>
+                Cette action supprime la session en cours et vide le compte
+                stocke localement.
+              </p>
+              <button
+                id="deleteAccountButton"
+                class="btn btn-danger"
+                type="button"
+              >
+                Supprimer mon compte
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../js/profil.js"></script>
+  </body>
+</html>

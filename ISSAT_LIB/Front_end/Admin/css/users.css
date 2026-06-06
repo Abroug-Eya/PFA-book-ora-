@@ -1,0 +1,126 @@
+
+/* ═══════════════════════════════════════════════
+   USER MANAGEMENT ADDITIONS
+═══════════════════════════════════════════════ */
+
+/* Welcome banner stats row */
+.wb-stats-row {
+  display: flex;
+  gap: 24px;
+  z-index: 1;
+}
+.wb-stat {
+  text-align: center;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 90px;
+}
+.wb-stat strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.wb-stat span {
+  font-size: 11px;
+  color: var(--welcome-sub);
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Table wrapper */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+}
+.table-wrap table {
+  border: none;
+  box-shadow: none;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  z-index: 400;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+.toast.success {
+  background: var(--success);
+}
+.toast.error {
+  background: var(--danger);
+}
+
+/* User avatar in table */
+.user-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+
+/* Modal select styling */
+.modal-body select {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13.5px;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color var(--ease);
+}
+.modal-body select:focus {
+  border-color: var(--input-focus-border);
+}
+.modal-body select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Responsive for users page */
+@media (max-width: 768px) {
+  .wb-stats-row {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .wb-stat {
+    min-width: 70px;
+    padding: 6px 10px;
+  }
+  .wb-stat strong {
+    font-size: 18px;
+  }
+}

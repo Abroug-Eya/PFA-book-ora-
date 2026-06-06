@@ -1,0 +1,11 @@
+C’est un essai philosophique d’Albert Camus qui explore la question du sens de la vie face à l’absurdité de l’existence. Camus part du mythe grec de Sisyphe, condamné à pousser éternellement un rocher sans atteindre de but, pour illustrer la condition humaine.
+
+L’idée centrale : même si la vie semble dépourvue de sens, l’homme peut continuer à vivre en acceptant cet “absurde” et en trouvant sa liberté dans la révolte, la lucidité et la persévérance.
+
+titre: أسطورة سيزيف
+
+auteur : أنيس زكي حسن
+
+year:1984
+
+pages:215

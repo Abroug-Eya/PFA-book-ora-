@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&family=Story+Script&family=UnifrakturCook:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/login.css" />
+    <title>ISSAT-BIB — Login</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="left-panel">
+        <div>
+          <div class="logo">✨ISSAT-BIB✨</div>
+          <h1>🎓Welcome Back, Future Developer 😉</h1>
+          <p style="color: #2c2c2c">
+            Sign in to access your academic resources, upload materials, and
+            collaborate within your university community
+          </p>
+          <ul class="features">
+            <li>Access books and course materials</li>
+            <li>Download past exams and study resources</li>
+            <li>Upload courses and academic content</li>
+            <li>Suggest new books to the library</li>
+            <li>Track your contributions and downloads</li>
+            <li>Manage your academic profile</li>
+          </ul>
+        </div>
+
+        <a href="home.html" class="back-home-btn">Back Home</a>
+      </div>
+
+      <div class="right-panel">
+        <div class="form-header">
+          <h2><b>Sign In</b></h2>
+        </div>
+        <p class="subtitle">Enter your credentials to access your account</p>
+
+        <div class="alert success" id="welcomeAlert">
+          ✅ ✨ Welcome To Our Safe Place ISSAT-BIB ✨
+        </div>
+
+        <div class="alert error" id="errorAlert" style="display: none">
+          ❌ Invalid username or password
+        </div>
+
+        <form id="loginForm" action="" method="POST">
+          <div class="form-group">
+            <label for="username">Username or Email *</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username or email"
+              required
+            />
+            <div class="error-message" id="usernameError">
+              Please enter your username or email
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                aria-label="Toggle password visibility"
+              >
+                <span class="show-text">Show</span>
+                <span class="hide-text" style="display: none">Hide</span>
+              </button>
+            </div>
+            <div class="error-message" id="passwordError">
+              Please enter your password
+            </div>
+          </div>
+
+          <div class="remember-forgot">
+            <label class="remember-me">
+              <input
+                type="checkbox"
+                name="remember_me"
+                id="remember_me"
+                checked
+              />
+              <span>Remember me</span>
+            </label>
+            <a href="forgot-password.html" class="forgot-password link-green"
+              >Forgot password?</a
+            >
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loading" style="display: none">
+              <span class="spinner"></span> Signing in...
+            </span>
+          </button>
+
+          <div class="signup-prompt">
+            Don't have an account?
+            <a href="register.html" class="link-green">Create one here</a>
+          </div>
+        </form>
+
+        <div class="static-note">✨ Unleash your passion for reading ✨</div>
+      </div>
+    </div>
+  </body>
+  <script src="../js/login.js"></script>
+</html>

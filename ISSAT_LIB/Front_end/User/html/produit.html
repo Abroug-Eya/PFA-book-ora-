@@ -1,0 +1,2172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details – ISSAT-BIB</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/produit.css" />
+  <style>
+    /* ══════════════════════════════════════
+       CTA BUTTONS
+    ══════════════════════════════════════ */
+    .book-cta-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      text-decoration: none;
+    }
+    .cta-btn i { font-size: 1.25rem; }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      filter: brightness(1.08);
+    }
+    .cta-btn:active { transform: translateY(0); box-shadow: none; }
+    .cta-read {
+      background: linear-gradient(135deg, #c8933a, #e8b55a);
+      color: #1a120a;
+      box-shadow: 0 4px 14px rgba(200,147,58,0.35);
+    }
+    .cta-download {
+      background: linear-gradient(135deg, #1e6f6f, #2aadad);
+      color: #e8f8f8;
+      box-shadow: 0 4px 14px rgba(42,173,173,0.3);
+    }
+    .no-pdf-msg {
+      font-size: 0.85rem;
+      color: #8a7a6a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    /* ══════════════════════════════════════
+       PDF READER MODAL OVERLAY
+    ══════════════════════════════════════ */
+    #pdfReaderOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 5, 2, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #pdfReaderOverlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Reader window ── */
+    #pdfReaderWindow {
+      width: min(92vw, 1060px);
+      height: min(92vh, 860px);
+      background: #1a1410;
+      border-radius: 16px;
+      box-shadow: 0 32px 90px rgba(0,0,0,0.75), 0 0 0 1px rgba(200,147,58,0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.93) translateY(20px);
+      transition: transform 0.32s cubic-bezier(0.34,1.4,0.64,1);
+    }
+    #pdfReaderOverlay.open #pdfReaderWindow {
+      transform: scale(1) translateY(0);
+    }
+    /* fullscreen state */
+    #pdfReaderOverlay.fullscreen #pdfReaderWindow {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+
+    /* ── Toolbar ── */
+    #readerToolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #110d08;
+      border-bottom: 1px solid rgba(200,147,58,0.2);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .reader-title {
+      flex: 1;
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #d4a84b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      letter-spacing: 0.5px;
+    }
+    .tb-sep {
+      width: 1px;
+      height: 22px;
+      background: rgba(200,147,58,0.25);
+      margin: 0 4px;
+    }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: rgba(200,147,58,0.1);
+      border: 1px solid rgba(200,147,58,0.2);
+      color: #c8a96e;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tb-btn i { font-size: 1rem; }
+    .tb-btn:hover {
+      background: rgba(200,147,58,0.22);
+      color: #f0c96a;
+      border-color: rgba(200,147,58,0.45);
+    }
+    .tb-btn:active { background: rgba(200,147,58,0.35); }
+    .tb-btn:disabled { opacity: 0.38; cursor: default; }
+    .tb-btn.danger {
+      background: rgba(200,60,60,0.12);
+      border-color: rgba(200,60,60,0.25);
+      color: #e08080;
+    }
+    .tb-btn.danger:hover {
+      background: rgba(200,60,60,0.28);
+      color: #ffaaaa;
+      border-color: rgba(200,60,60,0.5);
+    }
+
+    /* page input */
+    #pageInput {
+      width: 42px;
+      text-align: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(200,147,58,0.25);
+      color: #e8d9b8;
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    #pageInput:focus { border-color: rgba(200,147,58,0.6); }
+    .page-label {
+      font-size: 0.8rem;
+      color: #8a7860;
+      white-space: nowrap;
+    }
+
+    /* zoom select */
+    #zoomSelect {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(200,147,58,0.25);
+      color: #c8a96e;
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      outline: none;
+    }
+    #zoomSelect:focus { border-color: rgba(200,147,58,0.5); }
+
+    /* ── PDF canvas container ── */
+    #pdfViewerArea {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: #2a2218;
+      overflow-y: auto;
+      overflow-x: auto;
+      position: relative;
+      padding: 20px 16px;
+      gap: 16px;
+      flex-direction: column;
+    }
+    #pdfViewerArea::-webkit-scrollbar { width: 8px; }
+    #pdfViewerArea::-webkit-scrollbar-track { background: #1a1410; }
+    #pdfViewerArea::-webkit-scrollbar-thumb { background: rgba(200,147,58,0.3); border-radius: 4px; }
+    #pdfViewerArea::-webkit-scrollbar-thumb:hover { background: rgba(200,147,58,0.55); }
+
+    #pdfCanvasWrapper {
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: width 0.2s, height 0.2s;
+    }
+    #pdfCanvas {
+      display: block;
+      background: #fff;
+    }
+
+    /* loading spinner */
+    #readerSpinner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #1a1410;
+      color: #c8a96e;
+      font-size: 0.9rem;
+      z-index: 10;
+      transition: opacity 0.3s;
+    }
+    #readerSpinner .spin-ring {
+      width: 48px; height: 48px;
+      border: 3px solid rgba(200,147,58,0.2);
+      border-top-color: #d4a84b;
+      border-radius: 50%;
+      animation: spinRing 0.9s linear infinite;
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+
+    /* ── Status bar ── */
+    #readerStatusBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 16px;
+      background: #110d08;
+      border-top: 1px solid rgba(200,147,58,0.15);
+      flex-shrink: 0;
+    }
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #6a5c48;
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      background: #2aad6e;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #2aad6e88;
+    }
+  </style>
+</head>
+<link href="https://fonts.cdnfonts.com/css/great-day-personal-use-2" rel="stylesheet" />
+
+<body>
+  <!-- ── HEADER ── -->
+  <header class="men_head">
+    <div class="title">
+      <a href="home.html" class="logo">
+        <img src="../photos/logo_issat.png" alt="logo" />
+      </a>
+      <h1 class="abc">BOOK-ORA</h1>
+    </div>
+    <ul class="navbar">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="library.html" class="nav-active">Books</a></li>
+      <li><a href="chat.html">Chat-Ora</a></li>
+      <li><a href="community.html">Community</a></li>
+
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="profil">
+      <div class="profile-avatar" id="profileSection"></div>
+    </div>
+  </header>
+
+  <!-- ── BACK ── -->
+  <a class="back-btn" href="library.html" id="backBtn">
+    <i class="bx bx-arrow-back"></i> Back to Library
+  </a>
+
+  <!-- ── PRODUCT SECTION ── -->
+  <section class="product-section">
+    <div class="product-card">
+      <!-- Cover column -->
+      <div class="cover-col">
+        <div class="cover-wrapper">
+          <img id="bookCoverImg" src="" alt="Book Cover" />
+        </div>
+        <span class="category-badge" id="bookCategoryBadge">
+          <i class="bx bx-category"></i>
+          <span id="categoryName">—</span>
+        </span>
+      </div>
+
+      <!-- Info column -->
+      <div class="info-col">
+        <h1 class="book-title-main" id="bookTitleDisplay">—</h1>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">
+              <i class="fas fa-pen-nib"></i> Author
+            </div>
+            <div class="meta-value" id="metaAuthor">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label"><i class="fas fa-tag"></i> Category</div>
+            <div class="meta-value" id="metaCategory">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">
+              <i class="fas fa-file-alt"></i> Pages
+            </div>
+            <div class="meta-value" id="metaPages">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label"><i class="fas fa-calendar"></i> Year</div>
+            <div class="meta-value" id="metaYear">—</div>
+          </div>
+        </div>
+
+        <div class="description-block">
+          <h3><i class="fas fa-book-open"></i> Description</h3>
+          <p id="bookDescription">Loading description…</p>
+        </div>
+
+        <div class="uploaded-by">
+          <i class="bx bx-upload"></i>
+          Uploaded by: <strong id="uploadedByValue">BOOK-ORA</strong>
+        </div>
+
+        <!-- ── ACTION BUTTONS ── -->
+        <div class="book-cta-row" id="bookCtaRow">
+          <button class="cta-btn cta-read" id="openPdfBtn" style="display:none;">
+            <i class="bx bx-book-reader"></i>
+            <span>Read Book</span>
+          </button>
+          <button class="cta-btn cta-download" id="downloadPdfBtn" style="display:none;">
+            <i class="bx bx-download"></i>
+            <span>Download PDF</span>
+          </button>
+          <p class="no-pdf-msg" id="noPdfMsg" style="display:none;">
+            <i class="bx bx-info-circle"></i> No PDF available for this book.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REVIEWS ── -->
+    <div class="reviews-section">
+      <h2><i class="fas fa-star"></i> Ratings &amp; Reviews</h2>
+
+      <!-- Average score -->
+      <div class="avg-rating-block">
+        <div class="avg-score" id="avgScore">0.0</div>
+        <div class="avg-right">
+          <div class="stars-display" id="avgStars"></div>
+          <div class="avg-count" id="avgCount">No reviews yet</div>
+        </div>
+      </div>
+
+      <!-- Submit form -->
+      <div class="rate-form">
+        <h3><i class="fas fa-comment-alt"></i> Leave your review</h3>
+        <div class="input-row-form">
+          <input type="text" id="reviewerName" placeholder="Your name" />
+        </div>
+        <div class="star-picker" id="starPicker">
+          <i class="far fa-star" data-val="1"></i>
+          <i class="far fa-star" data-val="2"></i>
+          <i class="far fa-star" data-val="3"></i>
+          <i class="far fa-star" data-val="4"></i>
+          <i class="far fa-star" data-val="5"></i>
+        </div>
+        <div class="input-row-form">
+          <textarea id="reviewText" placeholder="Share your thoughts about this book…"></textarea>
+        </div>
+        <button class="submit-review-btn" id="submitReview">
+          <i class="fas fa-paper-plane"></i> Submit Review
+        </button>
+        <div id="reviewMsg" style="margin-top: 10px; font-size: 0.85rem; color: #8dffc3"></div>
+      </div>
+
+      <!-- Reviews list -->
+      <div class="reviews-list" id="reviewsList">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PDF READER MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="pdfReaderOverlay">
+    <div id="pdfReaderWindow">
+
+      <!-- Toolbar -->
+      <div id="readerToolbar">
+        <i class="bx bx-book-open" style="color:#d4a84b;font-size:1.2rem;flex-shrink:0;"></i>
+        <span class="reader-title" id="readerBookTitle">Book Reader</span>
+
+        <div class="tb-sep"></div>
+
+        <!-- Page navigation -->
+        <button class="tb-btn" id="tbPrevPage" title="Previous page">
+          <i class="bx bx-chevron-left"></i>
+        </button>
+        <input type="number" id="pageInput" min="1" value="1" title="Current page" />
+        <span class="page-label">/ <span id="totalPages">—</span></span>
+        <button class="tb-btn" id="tbNextPage" title="Next page">
+          <i class="bx bx-chevron-right"></i>
+        </button>
+
+        <div class="tb-sep"></div>
+
+        <!-- Zoom -->
+        <button class="tb-btn" id="tbZoomOut" title="Zoom out"><i class="bx bx-zoom-out"></i></button>
+        <select id="zoomSelect" title="Zoom level">
+          <option value="50">50%</option>
+          <option value="75">75%</option>
+          <option value="100" selected>100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+        <button class="tb-btn" id="tbZoomIn" title="Zoom in"><i class="bx bx-zoom-in"></i></button>
+
+        <div class="tb-sep"></div>
+
+        <!-- Fullscreen -->
+        <button class="tb-btn" id="tbFullscreen" title="Toggle fullscreen">
+          <i class="bx bx-fullscreen"></i>
+        </button>
+
+        <!-- Download -->
+        <button class="tb-btn" id="tbDownload" title="Download PDF">
+          <i class="bx bx-download"></i>
+        </button>
+
+        <div class="tb-sep"></div>
+
+        <!-- Close -->
+        <button class="tb-btn danger" id="tbClose" title="Close reader">
+          <i class="bx bx-x"></i>
+        </button>
+      </div>
+
+      <!-- PDF viewer area -->
+      <div id="pdfViewerArea">
+        <!-- Loading spinner -->
+        <div id="readerSpinner">
+          <div class="spin-ring"></div>
+          <span id="spinnerMsg">Loading PDF…</span>
+        </div>
+        <!-- Canvas wrapper -->
+        <div id="pdfCanvasWrapper">
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      <div id="readerStatusBar">
+        <div class="status-left">
+          <div class="status-dot"></div>
+          <span id="statusFileName">—</span>
+        </div>
+        <div class="status-right">
+          <span><i class="bx bx-shield-check" style="font-size:0.85rem;"></i> Secure Reader</span>
+          <span>BOOK-ORA Library</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <h3 id="abc3">✨ BOOK-ORA ✨</h3>
+      <p>We Offer This Work To ISSAT Community</p>
+      <a href="https://maps.app.goo.gl/SiKcX4Z9uEmpLJpW8">
+        <img src="../photos/logo_issat.png" class="footer-img" />
+      </a>
+      <h4>Contact Us</h4>
+      <p class="footer-subtitle">Follow us on social media</p>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=100057318975490&locale=fr_FR" target="_blank"
+          class="social-link">
+          <i class="bx bxl-facebook"></i><span>Facebook</span>
+        </a>
+        <a href="https://issatkas.rnu.tn/" class="social-link"><i class="bx bxl-google"></i><span>Google</span></a>
+        <a href="#" class="social-link">
+          <i class="bx bx-mail-send"></i>
+          <span>Email</span>
+        </a>
+        <a href="https://www.google.com/maps?ll=35.166564,8.778587&z=17&t=m&hl=fr-FR&gl=US&mapclient=embed&cid=12648638112638243625"
+          class="social-link"><i class="bx bx-map-pin"></i><span>Adresse</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; 2026 Book-Ora/Tel:777418256 Fax:7741825
+        Email:issatkas@issatkas.rnu.tn .All rights reserved.
+      </p>
+    </div>
+  </footer>
+  <script src="../js/home.js"></script>
+  <script>
+    /* ────────────────────────────────────────────────────────
+     BOOK DATA for Fantasy · Science Fiction · Mystery
+     ──────────────────────────────────────────────────────── */
+    const BOOKS_DB = {
+      /* ── FANTASY ── */
+      "harry potter": {
+        title: "Harry Potter and the Philosopher's Stone",
+        author: "J.K. Rowling",
+        category: "Fantasy",
+        pages: 223,
+        year: 1997,
+        cover: "../photos/fantasy/Harry_Poter.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Harry Potter has never even heard of Hogwarts when the letters start dropping on the doormat at number four, Privet Drive. Addressed in green ink on yellowish parchment with a purple seal, they are swiftly confiscated by his grisly aunt and uncle. Then, on Harry's eleventh birthday, a great beetle-eyed giant of a man called Rubeus Hagrid bursts in with some astonishing news: Harry Potter is a wizard, and he has a place at Hogwarts School of Witchcraft and Wizardry. An incredible adventure is about to begin!",
+      },
+      "the lord of the rings": {
+        title: "The Lord of the Rings",
+        author: "J.R.R. Tolkien",
+        category: "Fantasy",
+        pages: 1178,
+        year: 1954,
+        cover:
+          "https://i.pinimg.com/1200x/e5/a2/1d/e5a21dcaffde62a754a3857f23ae56ee.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. In ancient times the Rings of Power were crafted by the Elven-smiths, and Sauron, the Dark Lord, forged the One Ring, filling it with his own power so that he could rule all others. But the One Ring was taken from him, and though he sought it throughout Middle-earth, it remained lost to him. Now in its third age, the Ring has awoken and seeks to return to its master.",
+      },
+      "pride & prejedice": {
+        title: "Pride & Prejudice",
+        author: "Jane Austen",
+        category: "Fantasy",
+        pages: 432,
+        year: 1813,
+        cover: "../photos/fantasy/Pride_et_Prejedice.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Since its immediate success in 1813, Pride and Prejudice has remained one of the most popular novels in the English language. Jane Austen called this brilliant work 'her own darling child' and its vivacious heroine, Elizabeth Bennet, 'as delightful a creature as ever appeared in print.' The romantic clash between the opinionated Elizabeth and her prideful Mr. Darcy is a splendid performance of civilized sparring.",
+      },
+      "the world of ice & fire": {
+        title: "The World of Ice & Fire",
+        author: "George R.R. Martin",
+        category: "Fantasy",
+        pages: 336,
+        year: 2014,
+        cover: "../photos/fantasy/ice_fire.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "If the past is prologue, then George R.R. Martin's masterwork—the most dazzlingly conceived and executed fantasy series in modern literature—warrants the most meticulous of histories. This lavishly illustrated volume is that definitive history. Compiled by Westeros' own maesters from the annals of the Citadel, The World of Ice & Fire presents the history of Westeros: the Seven Kingdoms, the Night's Watch, the Iron Islands, and much more.",
+      },
+      "game of thrones": {
+        title: "A Game of Thrones",
+        author: "George R.R. Martin",
+        category: "Fantasy",
+        pages: 694,
+        year: 1996,
+        cover: "../photos/fantasy/got.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In the game of thrones, you win or you die. Long ago, in a time forgotten, a preternatural event threw the seasons out of balance. In a land where summers can last decades and winters a lifetime, trouble is brewing. The cold is returning, and in the frozen wastes to the north of Winterfell, sinister and supernatural forces are massing. Along the borders ancient enemies have risen again—and from across the Narrow Sea a young queen raises an army.",
+      },
+      "the hunger games": {
+        title: "The Hunger Games",
+        author: "Suzanne Collins",
+        category: "Fantasy",
+        pages: 374,
+        year: 2008,
+        cover: "../photos/fantasy/hg.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In the ruins of a place once known as North America lies the nation of Panem, a shining Capitol surrounded by twelve outlying districts. The Capitol keeps the districts in line by forcing them all to send one boy and one girl between the ages of twelve and eighteen to participate in the annual Hunger Games, a fight to the death on live TV. Sixteen-year-old Katniss Everdeen regards it as a death sentence when she steps forward to take her sister's place in the Games.",
+      },
+      "the witcher": {
+        title: "The Last Wish (The Witcher)",
+        author: "Andrzej Sapkowski",
+        category: "Fantasy",
+        pages: 288,
+        year: 1993,
+        cover: "../photos/fantasy/the_witcher.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Geralt of Rivia is a witcher. A cunning sorcerer. A merciless assassin. And a cold-blooded killer. His sole purpose: to destroy the monsters that plague the world. But not everything monstrous-looking is evil and not everything fair is good... and in every fairy tale there is a grain of truth. Introducing Geralt the Witcher — revered and hated — who is a cold-blooded killer of monsters and demons.",
+      },
+      "le chat botté": {
+        title: "Le Chat Botté",
+        author: "Charles Perrault",
+        category: "Fantasy",
+        pages: 48,
+        year: 1697,
+        cover: "../photos/fantasy/chat_botte.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Le Chat Botté est un conte populaire de tradition orale mis en prose par Charles Perrault dans les Contes de ma mère l'Oye en 1697. Dans ce conte, un jeune homme hérite d'un chat qui, par son astuce et ses ruses, fait la fortune de son maître en le faisant passer pour un marquis aux yeux du roi et en lui conquérant un château.",
+      },
+      "أرض زيكولا": {
+        title: "أرض زيكولا",
+        author: "عمرو عبد الحميد",
+        category: "Fantasy",
+        pages: 320,
+        year: 2010,
+        cover: "../photos/fantasy/zicola-Photoroom.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "رواية أرض زيكولا للكاتب المصري عمرو عبد الحميد، رواية فانتازيا عربية مثيرة تحكي عن عالم آخر غريب اسمه زيكولا، يجد فيه بطل القصة نفسه في مغامرة خيالية مليئة بالمخلوقات العجيبة والأسرار الغامضة. تُعدّ من أبرز روايات الفانتازيا العربية التي تستوحي من التراث مع لمسة عصرية.",
+      },
+      أماريتا: {
+        title: "أماريتا",
+        author: "عمرو عبد الحميد",
+        category: "Fantasy",
+        pages: 280,
+        year: 2012,
+        cover: "../photos/fantasy/amarita.png",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "رواية أماريتا هي إحدى الروايات الفانتازية للكاتب عمرو عبد الحميد، وتدور أحداثها في عالم سحري يمزج بين الخيال والواقع. تصحب القارئ في رحلة شيّقة مليئة بالمغامرات والألغاز والشخصيات الخيالية التي تستوحي روحها من أساطير الشرق.",
+      },
+      "مدينة الجدران": {
+        title: "مدينة الجدران",
+        author: "تميم البرغوثي",
+        category: "Fantasy",
+        pages: 210,
+        year: 2018,
+        cover: "../photos/fantasy/tamim.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "مدينة الجدران رواية شعرية فلسفية للشاعر الفلسطيني تميم البرغوثي تمزج بين الشعر والنثر والفانتازيا، تتأمل فيها الهوية والمكان والزمن من خلال صورة مدينة محاطة بالجدران. عمل فريد يجمع بين جمال اللغة وعمق الفكر.",
+      },
+      "ساعة الكوكو": {
+        title: "ساعة الكوكو",
+        author: "ميخائيل نعيمة",
+        category: "Fantasy",
+        pages: 190,
+        year: 1947,
+        cover: "../photos/fantasy/coucou.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "ساعة الكوكو مجموعة قصصية فلسفية وصوفية للأديب اللبناني ميخائيل نعيمة، تستكشف أعماق النفس البشرية وتتأمل الوجود والزمن والموت والحياة بأسلوب رمزي جميل مليء بالحكمة والإنسانية.",
+      },
+
+      /* ── SCIENCE FICTION ── */
+      dune: {
+        title: "Dune",
+        author: "Frank Herbert",
+        category: "Science Fiction",
+        pages: 412,
+        year: 1965,
+        cover: "../photos/science fiction/dune.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the 'spice' melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for. When House Atreides is betrayed, the destruction of Paul's family will set the boy on a journey toward a destiny greater than he could ever have imagined.",
+      },
+      foundation: {
+        title: "Foundation",
+        author: "Isaac Asimov",
+        category: "Science Fiction",
+        pages: 244,
+        year: 1951,
+        cover: "../photos/science fiction/foundation.webp",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "For twelve thousand years the Galactic Empire has ruled supreme. Now it is dying. Only Hari Seldon, creator of the revolutionary science of psychohistory, can see into the future—to a dark age of ignorance, barbarism, and warfare that will last thirty thousand years. To preserve knowledge and save mankind, Seldon gathers the best minds in the Empire—both scientists and scholars—and brings them to a bleak planet at the edge of the Galaxy to serve as a beacon of hope for a future generations.",
+      },
+      "الانسان الرقمي": {
+        title: "الانسان الرقمي",
+        author: "دانيال كوهين",
+        category: "Science Fiction",
+        pages: 256,
+        year: 2005,
+        cover: "../photos/science fiction/humanNum.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "كتاب الإنسان الرقمي للاقتصادي الفرنسي دانيال كوهين يستكشف مستقبل الإنسانية في عصر الرقمنة والذكاء الاصطناعي. يطرح الكاتب تساؤلات عميقة حول تأثير التكنولوجيا على العمل، الهوية، والمجتمع، في رؤية نقدية لمسار الحضارة الرقمية.",
+      },
+      التيه: {
+        title: "التيه",
+        author: "حسونة المصباحي",
+        category: "Science Fiction",
+        pages: 230,
+        year: 2015,
+        cover: "../photos/science fiction/lost.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "رواية التيه للكاتب التونسي حسونة المصباحي رحلة أدبية في أعماق الهوية والضياع الوجودي، تمزج بين الواقعية والخيال العلمي لتصوير إنسان يبحث عن معناه في عالم متحوّل ومتسارع التغيير.",
+      },
+      neuromancer: {
+        title: "Neuromancer",
+        author: "William Gibson",
+        category: "Science Fiction",
+        pages: 271,
+        year: 1984,
+        cover: "../photos/science fiction/neuromancer.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The sky above the port was the color of television, tuned to a dead channel. Case had been the sharpest data-thief in the matrix—until he crossed the wrong people and they crippled his nervous system, bumping him out of cyberspace. Now he's a burned-out hustler in the armpit of the world. His only chance at recovery: pull off one last hack. A seminal cyberpunk novel that coined the term 'cyberspace.'",
+      },
+      "رحلة البحث عن الفضائيين": {
+        title: "رحلة البحث عن الفضائيين",
+        author: "محمود الصديقي",
+        category: "Science Fiction",
+        pages: 198,
+        year: 2019,
+        cover: "../photos/science fiction/astro.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "رحلة علمية خيالية في أعماق الكون تستكشف إمكانية وجود حياة خارج كوكب الأرض. يأخذنا الكاتب في جولة مثيرة عبر النظريات العلمية والأبحاث الفلكية الحديثة، مطروحاً تساؤلات فلسفية حول مكانة الإنسان في الكون الشاسع.",
+      },
+      "the world of science fiction": {
+        title: "The World of Science Fiction",
+        author: "Souvik Chakraborty",
+        category: "Science Fiction",
+        pages: 312,
+        year: 2020,
+        cover: "../photos/science fiction/scienceFic.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A comprehensive exploration of the science fiction genre tracing its roots from early speculative literature to modern space opera and cyberpunk. Chakraborty examines the key themes, landmark works, and visionary authors who shaped humanity's imagination of the future, technology, and the cosmos.",
+      },
+      "the science of interstellar": {
+        title: "The Science of Interstellar",
+        author: "Kip Thorne",
+        category: "Science Fiction",
+        pages: 324,
+        year: 2014,
+        cover: "../photos/science fiction/intersteller.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A physicist and Oscar-winning filmmaker take you behind the scenes of Interstellar to explain the science underlying one of the most ambitious films ever made. Kip Thorne, Nobel laureate and the physicist who influenced and advised the filmmakers, reveals the science behind the film. This is the extraordinary story of a vision for exploring the astronomy of a gravitational singularity.",
+      },
+
+      /* ── SUSPENSE ── */
+      "gone girl": {
+        title: "Gone Girl",
+        author: "Gillian Flynn",
+        category: "Suspense",
+        pages: 422,
+        year: 2012,
+        cover:
+          "https://i.pinimg.com/1200x/1e/08/6b/1e086b92ba8c65a712ab3fa9ee1b52fc.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "On the morning of their fifth wedding anniversary, Nick Dunne's wife Amy disappears. Under pressure from the police and scrutiny of the media, Nick's contrite facade crumbles. Soon his lies are more troubling than the truth. A razor-sharp psychological thriller about the dark complexities of marriage.",
+      },
+      "the girl on the train": {
+        title: "The Girl on the Train",
+        author: "Paula Hawkins",
+        category: "Suspense",
+        pages: 395,
+        year: 2015,
+        cover: "https://covers.openlibrary.org/b/id/8234369-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Rachel takes the same commuter train every morning. Every day she rattles down the track, flashes past a stretch of cozy suburban homes, and stops at the signal. One day she witnesses something shocking—and becomes entangled in the investigation. A breathtaking psychological thriller.",
+      },
+      "the da vinci code": {
+        title: "The Da Vinci Code",
+        author: "Dan Brown",
+        category: "Suspense",
+        pages: 454,
+        year: 2003,
+        cover: "https://covers.openlibrary.org/b/id/8228507-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Harvard professor Robert Langdon is called to the Louvre Museum where a curator has been murdered. The victim left behind a baffling cipher and Langdon, working with cryptologist Sophie Neveu, must decipher a series of clues hidden in the works of Leonardo da Vinci—clues that reveal a breathtaking historical secret.",
+      },
+      "big little lies": {
+        title: "Big Little Lies",
+        author: "Liane Moriarty",
+        category: "Suspense",
+        pages: 460,
+        year: 2014,
+        cover: "https://covers.openlibrary.org/b/id/8739161-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Three women—Madeline, Celeste, and Jane—are at the epicentre of a story that explores the sometimes-lethal nature of schoolyard politics, the gossip and betrayals of mothers, and the flippant lies that can lead to tragedy. A darkly comic novel about the secret lives behind perfect facades.",
+      },
+      "behind closed doors": {
+        title: "Behind Closed Doors",
+        author: "B.A. Paris",
+        category: "Suspense",
+        pages: 294,
+        year: 2016,
+        cover: "https://covers.openlibrary.org/b/id/8739214-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Jack and Grace appear to be the perfect couple—but behind their closed doors lies a terrifying secret. Everyone has a skeleton in their closet. This domestic thriller will leave you breathless as layer after layer of shocking truth is revealed.",
+      },
+      "the silent patient": {
+        title: "The Silent Patient",
+        author: "Alex Michaelides",
+        category: "Suspense",
+        pages: 336,
+        year: 2019,
+        cover: "https://covers.openlibrary.org/b/id/12818862-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Alicia Berenson is a famous painter who one day shoots her husband five times and then never speaks another word. Theo Faber, a criminal psychotherapist, is obsessed with uncovering the motive behind her silence. A stunning debut thriller with a twist that will leave you reeling.",
+      },
+
+      /* ── ROMANCE ── */
+      "the notebook": {
+        title: "The Notebook",
+        author: "Nicholas Sparks",
+        category: "Romance",
+        pages: 214,
+        year: 1996,
+        cover:
+          "https://i.pinimg.com/736x/a0/2f/26/a02f2674426d0953c7e2d0a21c4116fb.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A young man from a small town and a young woman from a wealthy family fall deeply in love one summer. After they're forced apart, he writes her a letter a day for a year. A sweeping story of enduring love across the years, and one of the most beloved romantic novels ever written.",
+      },
+      "me before you": {
+        title: "Me Before You",
+        author: "Jojo Moyes",
+        category: "Romance",
+        pages: 369,
+        year: 2012,
+        cover:
+          "https://i.pinimg.com/736x/26/db/49/26db4991427c3b69b22fc274a4af2073.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Louisa Clark is an ordinary girl living an ordinary life until she takes a job as a caregiver for Will Traynor, a former Wall Street banker now wheelchair-bound. Two people whose worlds collide in the most unexpected way—a story about pushing beyond the boundaries of your own comfortable world.",
+      },
+      "the fault in our stars": {
+        title: "The Fault in Our Stars",
+        author: "John Green",
+        category: "Romance",
+        pages: 313,
+        year: 2012,
+        cover:
+          "https://i.pinimg.com/1200x/57/68/99/576899786d810ec193be1b887a183797.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Hazel Grace Lancaster, a 16-year-old cancer patient, meets Gus Waters at a cancer support group. Together they embark on a journey—marked by great expectation, humour, and love. A heart-wrenching yet beautiful story about living fully and loving fiercely.",
+      },
+      "pride and prejudice": {
+        title: "Pride and Prejudice",
+        author: "Jane Austen",
+        category: "Romance",
+        pages: 432,
+        year: 1813,
+        cover:
+          "https://i.pinimg.com/736x/5a/6e/d7/5a6ed77c35907de3be5f2a48e28dc492.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The romantic clash between the opinionated Elizabeth Bennet and her prideful Mr. Darcy is a splendid performance of civilised sparring. One of the most beloved novels in English literature, a witty and sharp examination of love, class, and marriage in Georgian England.",
+      },
+
+      /* ── HORROR ── */
+      it: {
+        title: "It",
+        author: "Stephen King",
+        category: "Horror",
+        pages: 1138,
+        year: 1986,
+        cover:
+          "https://i.pinimg.com/736x/a4/8e/56/a48e561479de43861065459d79b22c8c.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In Derry, Maine, seven young friends—the Losers' Club—face an ancient, shape-shifting evil that primarily appears as Pennywise the Dancing Clown. Twenty-seven years later they must return to face it again. A monumental epic of childhood terrors and the dark heart of small-town America.",
+      },
+      "the shining": {
+        title: "The Shining",
+        author: "Stephen King",
+        category: "Horror",
+        pages: 447,
+        year: 1977,
+        cover:
+          "https://i.pinimg.com/1200x/f7/5f/27/f75f27ae0187affe7b4b119a30914547.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Jack Torrance becomes the winter caretaker at the isolated Overlook Hotel in Colorado. As snowdrifts cut them off from the world, the supernatural forces that have always inhabited the Overlook begin to awaken—and possess Jack's mind, threatening his wife and young son Danny.",
+      },
+      dracula: {
+        title: "Dracula",
+        author: "Bram Stoker",
+        category: "Horror",
+        pages: 418,
+        year: 1897,
+        cover:
+          "https://i.pinimg.com/1200x/e6/a7/6e/e6a76ea52825698d10942920bd5646a9.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Jonathan Harker travels to Transylvania to help Count Dracula purchase a property in England, only to discover that the Count is a vampire. The classic gothic horror novel that introduced Count Dracula to the world and defined the vampire genre for generations.",
+      },
+      anabelle: {
+        title: "Annabelle",
+        author: "John R. Leonetti",
+        category: "Horror",
+        pages: 240,
+        year: 2014,
+        cover:
+          "https://i.pinimg.com/736x/34/c1/fe/34c1fe8b5d23d3774b319ec39b5bcf7e.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Based on the terrifying true story behind The Conjuring, this is the tale of a porcelain doll named Annabelle that becomes possessed by an evil entity. A chilling horror story about a couple who find themselves at the centre of a supernatural nightmare they cannot escape.",
+      },
+
+      /* ── ADVENTURE ── */
+      "the alchemist": {
+        title: "The Alchemist",
+        author: "Paulo Coelho",
+        category: "Adventure",
+        pages: 197,
+        year: 1988,
+        cover: "https://covers.openlibrary.org/b/isbn/9780061227332-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Santiago, an Andalusian shepherd boy, dreams of finding a treasure buried near the Egyptian pyramids. His journey teaches him about the language of the world and following one's Personal Legend. A philosophical adventure novel that has inspired millions to chase their dreams.",
+      },
+      "treasure island": {
+        title: "Treasure Island",
+        author: "Robert Louis Stevenson",
+        category: "Adventure",
+        pages: 292,
+        year: 1883,
+        cover: "https://covers.openlibrary.org/b/isbn/9780142407806-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Young Jim Hawkins discovers a treasure map leading to a buried fortune. He embarks on a sea voyage with pirates, double-crossers, and the legendary Long John Silver. The quintessential adventure novel that defined the pirate genre and influenced countless stories of high-seas adventure.",
+      },
+      "around the world in 80 days": {
+        title: "Around the World in 80 Days",
+        author: "Jules Verne",
+        category: "Adventure",
+        pages: 302,
+        year: 1872,
+        cover: "https://covers.openlibrary.org/b/isbn/9780140449068-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Phileas Fogg, an English gentleman, bets his fellow club members that he can travel around the entire world in just 80 days. With his French valet Passepartout, he embarks on an extraordinary global adventure across continents, encountering thrilling obstacles at every turn.",
+      },
+      "into the wild": {
+        title: "Into the Wild",
+        author: "Jon Krakauer",
+        category: "Adventure",
+        pages: 224,
+        year: 1996,
+        cover:
+          "https://i.pinimg.com/1200x/92/b6/98/92b69801f4e03d75925f3ce79eb0e2e5.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In April 1992, Chris McCandless walked alone into the Alaskan wilderness. He had given away his savings, abandoned his car, and burned his cash. Four months later, his body was found. Jon Krakauer reconstructs McCandless's life and remarkable journey with breathtaking detail.",
+      },
+
+      /* ── HISTORICAL FICTION ── */
+      "the pillars of the earth": {
+        title: "The Pillars of the Earth",
+        author: "Ken Follett",
+        category: "Historical Fiction",
+        pages: 973,
+        year: 1989,
+        cover: "https://covers.openlibrary.org/b/isbn/9780451205964-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Set in 12th-century England, this sweeping epic follows the building of a cathedral in the fictional town of Kingsbridge. A gripping story of passion, ambition, murder, and faith that brings the Middle Ages vividly to life through an unforgettable cast of characters.",
+      },
+      "all the light we cannot see": {
+        title: "All the Light We Cannot See",
+        author: "Anthony Doerr",
+        category: "Historical Fiction",
+        pages: 531,
+        year: 2014,
+        cover: "https://covers.openlibrary.org/b/isbn/9781476746586-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The lives of a blind French girl and a German boy whose paths collide in occupied France during World War II. Told in short chapters that move between time periods, this Pulitzer Prize-winning novel is a story about the ways war tests the character of ordinary people.",
+      },
+      "the book thief": {
+        title: "The Book Thief",
+        author: "Markus Zusak",
+        category: "Historical Fiction",
+        pages: 552,
+        year: 2005,
+        cover: "https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Narrated by Death, this is the story of Liesel Meminger, a young girl in Nazi Germany who steals books and shares them with others. A powerful, heart-wrenching story about the devastating impact of war, the beauty of words, and the extraordinary power of human connection.",
+      },
+      "memoirs of a geisha": {
+        title: "Memoirs of a Geisha",
+        author: "Arthur Golden",
+        category: "Historical Fiction",
+        pages: 434,
+        year: 1997,
+        cover: "https://covers.openlibrary.org/b/isbn/9780307277671-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A nine-year-old Japanese girl is sold into slavery to a geisha house in Kyoto's Gion district. She transforms herself into one of Japan's most celebrated geisha. Set in the years before and during World War II, this rich story brings a vanished world to vivid life.",
+      },
+
+      /* ── BIOGRAPHY ── */
+      "steve jobs": {
+        title: "Steve Jobs",
+        author: "Walter Isaacson",
+        category: "Biography",
+        pages: 630,
+        year: 2011,
+        cover: "https://covers.openlibrary.org/b/isbn/9781451648539-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Based on more than forty interviews with Jobs conducted over two years, this is the authorised biography of Apple's co-founder. A riveting story of the creative entrepreneur whose passion for perfection and ferocious drive revolutionised six industries: personal computers, animated movies, music, phones, tablet computing, and digital publishing.",
+      },
+      "long walk to freedom": {
+        title: "Long Walk to Freedom",
+        author: "Nelson Mandela",
+        category: "Biography",
+        pages: 656,
+        year: 1994,
+        cover: "https://covers.openlibrary.org/b/isbn/9780316017923-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Nelson Mandela's autobiography chronicles his extraordinary life from his rural childhood to his years as a freedom fighter against apartheid. It details his 27 years of imprisonment and his emergence as the first democratically elected president of South Africa—a story of resilience, sacrifice, and hope.",
+      },
+      "the diary of a young girl": {
+        title: "The Diary of a Young Girl",
+        author: "Anne Frank",
+        category: "Biography",
+        pages: 283,
+        year: 1947,
+        cover: "https://covers.openlibrary.org/b/isbn/9780553296983-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Anne Frank's diary, written while she was hiding with her family for two years during the Nazi occupation of the Netherlands, is one of the most powerful accounts of the Holocaust ever written. Her remarkable eloquence and spirit make this one of the most important documents of the 20th century.",
+      },
+      "leonardo da vinci": {
+        title: "Leonardo da Vinci",
+        author: "Walter Isaacson",
+        category: "Biography",
+        pages: 624,
+        year: 2017,
+        cover:
+          "https://i.pinimg.com/736x/dd/2e/f6/dd2ef68efff7eab10566f783817b322a.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Based on thousands of pages from Leonardo's notebooks, Walter Isaacson weaves a narrative that connects his art to his science. He shows how Leonardo's genius was based on skills we can all develop—passionate curiosity, careful observation, and imaginative creativity.",
+      },
+
+      /* ── PERSONAL DEVELOPMENT ── */
+      "atomic habits": {
+        title: "Atomic Habits",
+        author: "James Clear",
+        category: "Personal Development",
+        pages: 320,
+        year: 2018,
+        cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "No matter your goals, Atomic Habits offers a proven framework for improving every day. James Clear reveals practical strategies that will teach you exactly how to form good habits, break bad ones, and master the tiny behaviours that lead to remarkable results.",
+      },
+      "the 7 habits of highly effective people": {
+        title: "The 7 Habits of Highly Effective People",
+        author: "Stephen R. Covey",
+        category: "Personal Development",
+        pages: 432,
+        year: 1989,
+        cover: "https://covers.openlibrary.org/b/isbn/9780743269513-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Stephen Covey presents a holistic, integrated, principle-centred approach for solving personal and professional problems. With penetrating insights and practical anecdotes, this book reveals a step-by-step pathway for living with fairness, integrity, honesty, and human dignity.",
+      },
+      "the power of now": {
+        title: "The Power of Now",
+        author: "Eckhart Tolle",
+        category: "Personal Development",
+        pages: 236,
+        year: 1997,
+        cover: "https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Eckhart Tolle's purpose is simple: he wants to show you that there is a way out of suffering and into peace. This book draws on stories and examples from everyday life to show that enlightenment is not only possible but is available to us in each present moment.",
+      },
+      "how to win friends & influence people": {
+        title: "How to Win Friends & Influence People",
+        author: "Dale Carnegie",
+        category: "Personal Development",
+        pages: 288,
+        year: 1936,
+        cover: "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Dale Carnegie's rock-solid, time-tested advice has carried thousands of now-famous people up the ladder of success for more than sixty years. With this book, learn the six ways to make people like you, the twelve ways to win people to your way of thinking, and the nine ways to change people without arousing resentment.",
+      },
+
+      /* ── PHILOSOPHY ── */
+      meditations: {
+        title: "Meditations",
+        author: "Marcus Aurelius",
+        category: "Philosophy",
+        pages: 254,
+        year: 180,
+        cover: "https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Written as a private diary, Meditations by the Roman Emperor Marcus Aurelius is a timeless collection of reflections on Stoic philosophy. One of the most influential books ever written, it offers profound wisdom on how to live a life of virtue, resilience, and inner peace.",
+      },
+      "thus spoke zarathustra": {
+        title: "Thus Spoke Zarathustra",
+        author: "Friedrich Nietzsche",
+        category: "Philosophy",
+        pages: 352,
+        year: 1883,
+        cover: "https://covers.openlibrary.org/b/isbn/9780140441185-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Nietzsche's masterpiece follows the prophet Zarathustra as he descends from his mountain solitude to proclaim the death of God and the coming of the Übermensch. A philosophical novel of extraordinary ambition written in soaring, poetic prose.",
+      },
+      "the brothers karamazov": {
+        title: "The Brothers Karamazov",
+        author: "Fyodor Dostoevsky",
+        category: "Philosophy",
+        pages: 796,
+        year: 1880,
+        cover:
+          "https://i.pinimg.com/1200x/82/bf/58/82bf58b43d0e2fd12863895005ea2d83.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Dostoevsky's final and greatest novel explores the moral and spiritual struggles of three brothers and their father's murder. A profound meditation on faith, doubt, free will, and human nature—widely considered one of the supreme achievements of world literature.",
+      },
+      "the republic": {
+        title: "The Republic",
+        author: "Plato",
+        category: "Philosophy",
+        pages: 416,
+        year: -380,
+        cover: "https://covers.openlibrary.org/b/isbn/9780140442571-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Plato's Republic is one of the most influential works of philosophy and political theory ever written. Through the character of Socrates, Plato explores the nature of justice, the ideal state, the philosopher-king, and the immortality of the soul.",
+      },
+      "crime and punishment": {
+        title: "Crime and Punishment",
+        author: "Fyodor Dostoevsky",
+        category: "Philosophy",
+        pages: 549,
+        year: 1866,
+        cover: "https://covers.openlibrary.org/b/isbn/9780679724704-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Raskolnikov, a destitute student in St. Petersburg, plans and executes a murder, convincing himself that great men are above ordinary moral law. The psychological aftermath of his crime becomes the real subject of this towering masterpiece of world literature.",
+      },
+      "beyond good and evil": {
+        title: "Beyond Good and Evil",
+        author: "Friedrich Nietzsche",
+        category: "Philosophy",
+        pages: 240,
+        year: 1886,
+        cover:
+          "https://i.pinimg.com/1200x/d0/1c/76/d01c7672eb1853d737e74978e6532b66.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In this devastating critique of past philosophers, Nietzsche attempts to move beyond conventional morality. He argues that great individuals must overcome conventional, 'herd' morality to create their own values through the will to power—a seminal work in modern philosophy.",
+      },
+
+      /* ── PSYCHOLOGY ── */
+      "thinking, fast and slow": {
+        title: "Thinking, Fast and Slow",
+        author: "Daniel Kahneman",
+        category: "Psychology",
+        pages: 499,
+        year: 2011,
+        cover: "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Nobel Prize-winner Daniel Kahneman explains the two systems that drive the way we think—System 1 (fast, intuitive, emotional) and System 2 (slower, more deliberate, logical). Engaging the reader in a lively conversation about how we think, this landmark book reveals how our biases affect everything we do.",
+      },
+      "man's search for meaning": {
+        title: "Man's Search for Meaning",
+        author: "Viktor E. Frankl",
+        category: "Psychology",
+        pages: 165,
+        year: 1946,
+        cover: "https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Viktor Frankl's memoir of his experiences in Nazi concentration camps and his psychotherapeutic method of finding a reason to live. One of the most profound books ever written, it argues that we cannot avoid suffering but we can choose how to cope with it and find meaning in the darkest of times.",
+      },
+      influence: {
+        title: "Influence: The Psychology of Persuasion",
+        author: "Robert B. Cialdini",
+        category: "Psychology",
+        pages: 336,
+        year: 1984,
+        cover: "https://covers.openlibrary.org/b/isbn/9780061339202-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Dr. Robert Cialdini explains the six universal principles of influence and how to use them to become a skilled persuader—and how to defend yourself against them. An essential book for understanding the psychology behind why people say yes.",
+      },
+      "the body keeps the score": {
+        title: "The Body Keeps the Score",
+        author: "Bessel van der Kolk",
+        category: "Psychology",
+        pages: 464,
+        year: 2014,
+        cover: "https://covers.openlibrary.org/b/isbn/9780385333481-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Bessel van der Kolk, one of the world's foremost experts on traumatic stress, reveals how trauma literally reshapes both body and brain. Drawing on his own research and that of other leading specialists, he offers a new paradigm for healing trauma through neuroscience, movement, and mindfulness.",
+      },
+
+      /* ── RELIGION ── */
+      "the quran": {
+        title: "The Quran",
+        author: "Sacred Text",
+        category: "Religion",
+        pages: 604,
+        year: 610,
+        cover:
+          "https://i.pinimg.com/736x/1e/97/24/1e97248265fd6ccbc344f4b42d976b9d.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The Quran is the central religious text of Islam, believed by Muslims to be a revelation from God. Divided into 114 chapters (surahs), it covers all aspects of human existence—faith, law, morality, science, history, and wisdom—and remains the most widely memorised book in the world.",
+      },
+      "sahih al-bukhari": {
+        title: "Sahih Al-Bukhari",
+        author: "Al-Bukhari",
+        category: "Religion",
+        pages: 2062,
+        year: 846,
+        cover:
+          "https://i.pinimg.com/736x/95/c9/4f/95c94f4d886d95266da1e2d3fe0034e6.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Sahih al-Bukhari is one of the most trusted collections of hadith (sayings and actions of the Prophet Muhammad) in Sunni Islam. Compiled by Imam Bukhari after years of rigorous research and verification, it contains over 7,000 authentic narrations covering all aspects of Islamic life and worship.",
+      },
+      "sahih al muslim": {
+        title: "Sahih Al-Muslim",
+        author: "Muslim",
+        category: "Religion",
+        pages: 1900,
+        year: 875,
+        cover:
+          "https://i.pinimg.com/1200x/27/8d/b5/278db5e04b94f94a3db4be8d18060e7f.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Sahih Muslim is the second most authoritative hadith collection in Sunni Islam. Compiled by Imam Muslim ibn al-Hajjaj, it contains approximately 7,500 narrations verified through strict chains of transmission, focusing on the Prophet's guidance on prayer, fasting, pilgrimage, and daily life.",
+      },
+      "jami al tirmidhi": {
+        title: "Jami Al-Tirmidhi",
+        author: "Imam Hafiz",
+        category: "Religion",
+        pages: 1872,
+        year: 884,
+        cover:
+          "https://i.pinimg.com/736x/e5/51/ab/e551aba1985216184679b113a5b37fb9.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Jami al-Tirmidhi is one of the six canonical hadith collections in Sunni Islam. Compiled by Imam al-Tirmidhi, it contains narrations covering a wide range of religious and ethical topics. It is particularly noted for Tirmidhi's evaluations of the reliability of each hadith's chain of transmission.",
+      },
+
+      /* ── POLITICS ── */
+      1984: {
+        title: "1984",
+        author: "George Orwell",
+        category: "Politics",
+        pages: 328,
+        year: 1949,
+        cover: "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Winston Smith works for the Ministry of Truth in Oceania, a totalitarian superstate ruled by Big Brother. He begins a forbidden love affair and a secret rebellion against the Party. Orwell's terrifying vision of absolute political tyranny and total surveillance has become the defining dystopian novel of the modern age.",
+      },
+      "animal farm": {
+        title: "Animal Farm",
+        author: "George Orwell",
+        category: "Politics",
+        pages: 112,
+        year: 1945,
+        cover: "https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A group of farm animals rebel against their human farmer, hoping to create a society where animals are equal and free. But as the pigs gradually assume more power, the ideals of the revolution are corrupted. A razor-sharp satire of Stalinist Russia and the dangers of totalitarianism.",
+      },
+      "the prince": {
+        title: "The Prince",
+        author: "Niccolò Machiavelli",
+        category: "Politics",
+        pages: 140,
+        year: 1532,
+        cover: "https://covers.openlibrary.org/b/isbn/9780140449150-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Written as a practical guide for rulers, Machiavelli's The Prince is one of the most influential political texts ever written. It argues that a ruler must be willing to use cunning and force to maintain power, separating political reality from idealistic moral philosophy.",
+      },
+      "the art of war": {
+        title: "The Art of War",
+        author: "Sun Tzu",
+        category: "Politics",
+        pages: 68,
+        year: -500,
+        cover: "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Written by Chinese military strategist Sun Tzu in the 5th century BC, this ancient military treatise has influenced both Eastern and Western military thinking, business tactics, legal strategy, and beyond. Its thirteen chapters each address a different aspect of warfare and strategic thinking.",
+      },
+
+      /* ── BUSINESS & ECONOMICS ── */
+      "rich dad poor dad": {
+        title: "Rich Dad Poor Dad",
+        author: "Robert T. Kiyosaki",
+        category: "Business & Economics",
+        pages: 336,
+        year: 1997,
+        cover: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Robert Kiyosaki shares the story of his two dads—his real father and his best friend's father—and the lessons he learned about money and investing from each. This book challenges the established wisdom about money and advocates financial independence through investing and entrepreneurship.",
+      },
+      "zero to one": {
+        title: "Zero to One",
+        author: "Peter Thiel",
+        category: "Business & Economics",
+        pages: 224,
+        year: 2014,
+        cover: "https://covers.openlibrary.org/b/isbn/9780804139021-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "PayPal co-founder Peter Thiel argues that the next Bill Gates will not build an operating system, and the next Larry Page will not make a search engine. Doing what someone else already knows how to do takes the world from 1 to n. But creating something new takes it from 0 to 1.",
+      },
+      "the lean startup": {
+        title: "The Lean Startup",
+        author: "Eric Ries",
+        category: "Business & Economics",
+        pages: 320,
+        year: 2011,
+        cover: "https://covers.openlibrary.org/b/isbn/9780307887894-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Eric Ries defines a startup as an organisation dedicated to creating something new under conditions of extreme uncertainty. Using principles borrowed from lean manufacturing, he describes a methodology that helps startups navigate uncertain environments and build successful businesses.",
+      },
+      "good to great": {
+        title: "Good to Great",
+        author: "Jim Collins",
+        category: "Business & Economics",
+        pages: 320,
+        year: 2001,
+        cover: "https://covers.openlibrary.org/b/isbn/9780060833459-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Jim Collins and his research team spent five years studying companies that made the leap from good to great. They discovered that greatness is not primarily a function of circumstance; it is largely a matter of conscious choice and discipline. A landmark business book with insights that remain startlingly relevant.",
+      },
+
+      /* ── PROGRAMMING ── */
+      "clean code": {
+        title: "Clean Code",
+        author: "Robert C. Martin",
+        category: "Programming",
+        pages: 431,
+        year: 2008,
+        cover: "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Even bad code can function. But if code isn't clean, it can bring a development organisation to its knees. This book is packed with real-life lessons about writing clean code in Java. Uncle Bob shares his best agile practices of cleaning code on the fly and offers practical advice for every programmer.",
+      },
+      "the pragmatic programmer": {
+        title: "The Pragmatic Programmer",
+        author: "Andrew Hunt & David Thomas",
+        category: "Programming",
+        pages: 352,
+        year: 1999,
+        cover: "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Straight from the programming trenches, The Pragmatic Programmer cuts through the increasing specialisation and technicalities of modern software development to examine the core process—taking a requirement and producing working, maintainable code that delights users. Written with wit and wisdom, this essential guide remains one of the most widely read programming books of all time.",
+      },
+      "javascript: the good parts": {
+        title: "JavaScript: The Good Parts",
+        author: "Douglas Crockford",
+        category: "Programming",
+        pages: 176,
+        year: 2008,
+        cover: "https://covers.openlibrary.org/b/isbn/9780596517748-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Most programming languages contain good and bad parts. Douglas Crockford identifies and explains the genuinely good parts of JavaScript—an outstanding dynamic programming language—helping you create truly extensible and efficient code. A concise, essential read for every JavaScript developer.",
+      },
+      "design patterns": {
+        title: "Design Patterns",
+        author: "Gang of Four",
+        category: "Programming",
+        pages: 395,
+        year: 1994,
+        cover: "https://covers.openlibrary.org/b/isbn/9780201633610-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Capturing a wealth of experience about the design of object-oriented software, this book presents 23 patterns that allow designers to create flexible, elegant, and ultimately reusable designs. The Gang of Four's classic reference has become one of the most influential books in software engineering.",
+      },
+
+      /* ── COMPUTER SCIENCE ── */
+      "introduction to algorithms": {
+        title: "Introduction to Algorithms",
+        author: "Cormen, Leiserson, Rivest",
+        category: "Computer Science",
+        pages: 1292,
+        year: 1990,
+        cover: "https://covers.openlibrary.org/b/isbn/9780262033848-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Known as CLRS, this comprehensive textbook covers a broad range of algorithms in depth, yet makes their design and analysis accessible to all levels of readers. Each chapter is relatively self-contained and presents an algorithm, a design technique, an application area, or a related topic.",
+      },
+      "the art of computer programming": {
+        title: "The Art of Computer Programming",
+        author: "Donald E. Knuth",
+        category: "Computer Science",
+        pages: 3168,
+        year: 1968,
+        cover: "https://covers.openlibrary.org/b/isbn/9780201896831-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Donald Knuth's monumental series is the definitive description of classical computer science. Covering fundamental algorithms and the mathematics used to analyse them, this work has been recognised as a mathematical masterpiece in computer science and is a must-have for any serious programmer.",
+      },
+      sicp: {
+        title: "Structure and Interpretation of Computer Programs",
+        author: "Abelson & Sussman",
+        category: "Computer Science",
+        pages: 657,
+        year: 1984,
+        cover: "https://covers.openlibrary.org/b/isbn/9780262510875-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "SICP is a classic MIT textbook that has shaped the way programmers think about computation. Using Scheme, it teaches abstraction, recursion, interpreters, and metalinguistic abstraction. A foundational text that continues to influence computer science education worldwide.",
+      },
+      "computer networks": {
+        title: "Computer Networks",
+        author: "Andrew S. Tanenbaum",
+        category: "Computer Science",
+        pages: 960,
+        year: 1981,
+        cover:
+          "https://i.pinimg.com/736x/f9/2c/3f/f92c3ffa72eb91a8733959f9e2313eaf.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "Tanenbaum's Computer Networks is the gold standard textbook for understanding how networks work. This comprehensive guide covers the full stack from physical layer to application layer, explaining protocols, architecture, and modern networking technologies with remarkable clarity.",
+      },
+
+      /* ── MATHEMATICS ── */
+      "fermat's last theorem": {
+        title: "Fermat's Last Theorem",
+        author: "Simon Singh",
+        category: "Mathematics",
+        pages: 362,
+        year: 1997,
+        cover: "https://covers.openlibrary.org/b/isbn/9781857025217-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In 1993, Andrew Wiles announced a proof of Fermat's Last Theorem, a puzzle that had baffled mathematicians for 350 years. Simon Singh tells the astonishing story of this proof—the centuries of failed attempts, the brilliant minds who contributed to its solution, and the dramatic moment of discovery.",
+      },
+      "the man who loved only numbers": {
+        title: "The Man Who Loved Only Numbers",
+        author: "Paul Hoffman",
+        category: "Mathematics",
+        pages: 302,
+        year: 1998,
+        cover:
+          "https://i.pinimg.com/736x/71/c9/4c/71c94ca5135fceb4308808acb521858e.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The biography of Paul Erdős, one of the most prolific and eccentric mathematicians of the 20th century. Erdős had no home, no job, and no family—he devoted his entire life to mathematics. A fascinating portrait of a mathematical genius and the beautiful world of numbers he inhabited.",
+      },
+      "a mathematician's apology": {
+        title: "A Mathematician's Apology",
+        author: "G.H. Hardy",
+        category: "Mathematics",
+        pages: 154,
+        year: 1940,
+        cover: "https://covers.openlibrary.org/b/isbn/9780521427067-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "G.H. Hardy's eloquent memoir is a defence of mathematics as an art form and a meditation on the creative life of a mathematician. Written when Hardy felt his powers were declining, it is considered one of the finest accounts of what it means to be a mathematician and why pure mathematics matters.",
+      },
+      "the man who knew infinity": {
+        title: "The Man Who Knew Infinity",
+        author: "Robert Kanigel",
+        category: "Mathematics",
+        pages: 438,
+        year: 1991,
+        cover: "https://covers.openlibrary.org/b/isbn/9780385472401-L.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "The biography of Srinivasa Ramanujan, a poor Indian clerk with no formal training who became one of the greatest mathematical geniuses of the 20th century. His extraordinary collaboration with G.H. Hardy at Cambridge produced some of the most beautiful mathematics ever seen.",
+      },
+
+      /* ── MYSTERY ── */
+      "الامن السيبراني و حماية امن المعلومات": {
+        title: "الأمن السيبراني وحماية أمن المعلومات",
+        author: "Unknown",
+        category: "Mystery",
+        pages: 280,
+        year: 2020,
+        cover: "../photos/mistery/cyber.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "مرجع شامل في مجال أمن المعلومات والأمن السيبراني يتناول المفاهيم الأساسية لحماية الأنظمة والشبكات والبيانات من الهجمات الإلكترونية. يغطي الكتاب أدوات التشفير، جدران الحماية، اكتشاف التهديدات، وأفضل الممارسات في عالم الأمن الرقمي.",
+      },
+      "the art of hacking": {
+        title: "The Art of Exploitation (Hacking)",
+        author: "Jon Erikson",
+        category: "Mystery",
+        pages: 488,
+        year: 2008,
+        cover: "../photos/mistery/artOfHack.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "This book goes beyond simply showing you what tools to use to attack systems. It dives into the details of how exploitation actually works—how hackers think. You'll learn the basics of C programming, the nature of buffer overflows, shellcode writing, heap exploits, cryptography and its weaknesses, and network security protocols. A must-read for anyone who wants to understand hacking from the ground up.",
+      },
+      "the penetration tester's guide": {
+        title: "The Penetration Tester's Guide",
+        author: "Georgia Weidman",
+        category: "Mystery",
+        pages: 531,
+        year: 2014,
+        cover: "../photos/mistery/penetrationHack.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "In Penetration Testing, security expert, researcher, and trainer Georgia Weidman introduces you to the core skills and techniques that every pentester needs. Using a virtual machine–based lab that includes Kali Linux and vulnerable operating systems, you'll run through a series of practical lessons with tools like Wireshark, Nmap, and Burp Suite.",
+      },
+      "hacker's handbook": {
+        title: "Hacker's Handbook",
+        author: "Erick Garcia",
+        category: "Mystery",
+        pages: 356,
+        year: 2018,
+        cover: "../photos/mistery/hackerHandBook.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A practical guide covering the most common hacking techniques, tools, and methodologies used by security professionals and ethical hackers. From reconnaissance and scanning to exploitation and post-exploitation, this handbook walks readers through real-world attack scenarios with a focus on understanding defensive countermeasures.",
+      },
+      "penetration testing": {
+        title: "Penetration Testing: Hands-On Introduction",
+        author: "Georgia Weidman",
+        category: "Mystery",
+        pages: 531,
+        year: 2014,
+        cover: "../photos/mistery/handOnHack.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A hands-on introduction to penetration testing that teaches you the skills and techniques you need to assess the security of any computer system. You'll learn the attacker's perspective and use the same tools they do. The book walks through a complete pentest methodology, including reconnaissance, scanning, exploitation, and reporting.",
+      },
+      "ethical hacker": {
+        title: "The Ethical Hacker's Bible",
+        author: "Gray Rivlin",
+        category: "Mystery",
+        pages: 420,
+        year: 2017,
+        cover: "../photos/mistery/ethicalHacker.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "A comprehensive guide to ethical hacking for security professionals, covering everything from the legal framework and responsible disclosure to advanced exploitation techniques. Learn how to think like an attacker to better defend your systems, and understand the ethical and legal boundaries that define white-hat security research.",
+      },
+      "كتاب الامن السيبراني": {
+        title: "كتاب الأمن السيبراني",
+        author: "د. أمين عساف",
+        category: "Mystery",
+        pages: 310,
+        year: 2021,
+        cover: "../photos/mistery/cyberSec.jpg",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "مرجع أكاديمي متكامل في الأمن السيبراني من تأليف الدكتور أمين عساف، يتناول المفاهيم النظرية والتطبيقية لحماية الأنظمة الرقمية. يشمل الكتاب تقنيات التشفير، الهندسة الاجتماعية، القانون الرقمي، واستراتيجيات الاستجابة للحوادث الأمنية.",
+      },
+      "مقدمة في الامن السيبراني": {
+        title: "مقدمة في الأمن السيبراني",
+        author: "محي الدين شوقي",
+        category: "Mystery",
+        pages: 240,
+        year: 2020,
+        cover: "../photos/mistery/intro.webp",
+        uploadedBy: "BOOK-ORA",
+        description:
+          "مقدمة شاملة ومبسّطة لمجال الأمن السيبراني، موجهة للمبتدئين والطلاب الراغبين في دخول هذا المجال. يتناول الكتاب أساسيات أمن الشبكات، التهديدات الشائعة، وأدوات الحماية، مع تمارين عملية تساعد القارئ على اكتساب المهارات الأساسية.",
+      },
+    };
+
+    /* ────────────────────────────────────────────────────────
+     INIT – read query params, render page
+     Priority: 1) Static BOOKS_DB  2) API (uploaded books)
+     ──────────────────────────────────────────────────────── */
+    const params = new URLSearchParams(location.search);
+    const titleKey = (params.get("title") || "").toLowerCase().trim();
+    const book = BOOKS_DB[titleKey];
+
+    function renderStaticBook(book) {
+      document.title = book.title + " – ISSAT-BIB";
+      document.getElementById("bookCoverImg").src = book.cover;
+      document.getElementById("bookCoverImg").alt = book.title;
+      document.getElementById("bookTitleDisplay").textContent = book.title;
+      document.getElementById("categoryName").textContent = book.category;
+      document.getElementById("metaAuthor").textContent = book.author;
+      document.getElementById("metaCategory").textContent = book.category;
+      document.getElementById("metaPages").textContent = book.pages + " pages";
+      document.getElementById("metaYear").textContent = book.year;
+      document.getElementById("bookDescription").textContent = book.description;
+      document.getElementById("uploadedByValue").textContent = book.uploadedBy;
+
+      // Static books have no PDF – show info message
+      document.getElementById("openPdfBtn").style.display = "none";
+      document.getElementById("downloadPdfBtn").style.display = "none";
+      document.getElementById("noPdfMsg").style.display = "flex";
+    }
+
+    if (book) {
+      // Found in static DB – render immediately
+      renderStaticBook(book);
+    } else {
+      // Not in static DB – show loading state and fetch from API
+      document.getElementById("bookTitleDisplay").textContent = "Loading…";
+      document.getElementById("bookDescription").textContent = "Fetching book details…";
+
+      (async () => {
+        try {
+          const API_BASE = window.API_BASE || "http://localhost:3000";
+          const res = await fetch(`${API_BASE}/books`);
+          if (!res.ok) throw new Error("fetch failed");
+          const books = await res.json();
+
+          const apiBook = books.find(
+            (b) => (b.title || "").toLowerCase().trim() === titleKey
+          );
+
+          if (apiBook) {
+            document.title = apiBook.title + " – ISSAT-BIB";
+
+            const coverSrc = apiBook.coverImage
+              ? `${API_BASE}${apiBook.coverImage}`
+              : "https://via.placeholder.com/300x400?text=No+Cover";
+
+            document.getElementById("bookCoverImg").src = coverSrc;
+            document.getElementById("bookCoverImg").alt = apiBook.title;
+            document.getElementById("bookTitleDisplay").textContent = apiBook.title;
+            document.getElementById("categoryName").textContent = apiBook.category || "—";
+            document.getElementById("metaAuthor").textContent = apiBook.author || "—";
+            document.getElementById("metaCategory").textContent = apiBook.category || "—";
+            document.getElementById("metaPages").textContent =
+              apiBook.pages ? apiBook.pages + " pages" : "—";
+            document.getElementById("metaYear").textContent = apiBook.year || "—";
+            document.getElementById("bookDescription").textContent =
+              apiBook.description || "No description available.";
+            document.getElementById("uploadedByValue").textContent =
+              apiBook.uploadedBy || "BOOK-ORA";
+
+            // Show PDF buttons if available
+            const readBtn = document.getElementById("openPdfBtn");
+            const dlBtn = document.getElementById("downloadPdfBtn");
+            const noPdfMsg = document.getElementById("noPdfMsg");
+
+            if (apiBook.pdfFile) {
+              const pdfUrl = `${API_BASE}${apiBook.pdfFile}`;
+
+              readBtn.style.display = "inline-flex";
+              readBtn.onclick = () => window.openPdfReader(pdfUrl, apiBook.title);
+
+              dlBtn.style.display = "inline-flex";
+              dlBtn.onclick = () => {
+                const a = document.createElement("a");
+                a.href = pdfUrl;
+                a.download = (apiBook.title || "book") + ".pdf";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              };
+
+              if (noPdfMsg) noPdfMsg.style.display = "none";
+            } else {
+              if (readBtn) readBtn.style.display = "none";
+              if (dlBtn) dlBtn.style.display = "none";
+              if (noPdfMsg) noPdfMsg.style.display = "flex";
+            }
+
+            window.currentBook = apiBook;
+          } else {
+            document.getElementById("bookTitleDisplay").textContent = "Book not found";
+            document.getElementById("bookDescription").textContent =
+              "No details available for this book.";
+          }
+        } catch (err) {
+          console.error("API book load error:", err);
+          document.getElementById("bookTitleDisplay").textContent = "Book not found";
+          document.getElementById("bookDescription").textContent =
+            "No details available for this book.";
+        }
+      })();
+    }
+
+    /* ────────────────────────────────────────────────────────
+     REVIEWS – localStorage per book
+     ──────────────────────────────────────────────────────── */
+    const storageKey = "reviews_" + titleKey;
+
+    function loadReviews() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveReviews(arr) {
+      localStorage.setItem(storageKey, JSON.stringify(arr));
+    }
+
+    function renderStars(count, max = 5, small = false) {
+      let html = "";
+      for (let i = 1; i <= max; i++) {
+        html += `<i class="${i <= count ? "fas" : "far"} fa-star${i > count ? " empty" : ""}"></i>`;
+      }
+      return html;
+    }
+
+    function renderAvg(reviews) {
+      const el = document.getElementById("avgScore");
+      const starsEl = document.getElementById("avgStars");
+      const countEl = document.getElementById("avgCount");
+      if (!reviews.length) {
+        el.textContent = "0.0";
+        starsEl.innerHTML = renderStars(0);
+        countEl.textContent = "No reviews yet";
+        return;
+      }
+      const avg = reviews.reduce((s, r) => s + r.stars, 0) / reviews.length;
+      el.textContent = avg.toFixed(1);
+      starsEl.innerHTML = renderStars(Math.round(avg));
+      countEl.textContent =
+        reviews.length + " review" + (reviews.length > 1 ? "s" : "");
+    }
+
+    function renderReviews(reviews) {
+      const list = document.getElementById("reviewsList");
+      if (!reviews.length) {
+        list.innerHTML =
+          '<p style="color:#7a6a58;text-align:center;padding:24px;">No reviews yet. Be the first!</p>';
+        return;
+      }
+      // We render in reverse (newest first), so we track original index
+      const reversed = reviews
+        .map((r, i) => ({ ...r, originalIndex: i }))
+        .reverse();
+      list.innerHTML = reversed
+        .map(
+          (r) => `
+        <div class="review-card" data-index="${r.originalIndex}">
+          <div class="review-header">
+            <div class="reviewer-avatar">${r.name.charAt(0).toUpperCase()}</div>
+            <div>
+              <div class="reviewer-name">${escapeHtml(r.name)}</div>
+              <div class="review-date">${r.date}</div>
+            </div>
+            <div class="review-stars">${renderStars(r.stars)}</div>
+          </div>
+          <div class="review-body">${escapeHtml(r.comment)}</div>
+          <button class="delete-review-btn" onclick="deleteReview(${r.originalIndex}, this)">
+            <i class="fas fa-trash-alt"></i> Delete
+          </button>
+        </div>
+      `,
+        )
+        .join("");
+    }
+
+    function deleteReview(index, btn) {
+      const card = btn.closest(".review-card");
+      // Add fade-out animation
+      card.classList.add("removing");
+      card.addEventListener(
+        "animationend",
+        () => {
+          reviews.splice(index, 1);
+          saveReviews(reviews);
+          renderAvg(reviews);
+          renderReviews(reviews);
+        },
+        { once: true },
+      );
+    }
+
+    function escapeHtml(s) {
+      return s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initial render
+    let reviews = loadReviews();
+    renderAvg(reviews);
+    renderReviews(reviews);
+
+    /* ────────────────────────────────────────────────────────
+     STAR PICKER – with burst animation & sparkle particles
+     ──────────────────────────────────────────────────────── */
+    let selectedStars = 0;
+    const picker = document.getElementById("starPicker");
+    const stars = Array.from(picker.querySelectorAll("i"));
+
+    function paintStars(upTo, mode = "selected") {
+      stars.forEach((s, i) => {
+        s.classList.remove("selected", "hover-state", "burst");
+        if (i < upTo) {
+          s.className = `fas fa-star ${mode}`;
+        } else {
+          s.className = "far fa-star";
+        }
+      });
+    }
+
+    function spawnSparkles(el) {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const emojis = ["✨", "⭐", "💫", "🌟", "✦"];
+      for (let k = 0; k < 8; k++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle";
+        sp.textContent = emojis[k % emojis.length];
+        const angle = (k / 8) * 360;
+        const dist = 40 + Math.random() * 35;
+        const rad = (angle * Math.PI) / 180;
+        sp.style.setProperty("--dx", `${Math.cos(rad) * dist}px`);
+        sp.style.setProperty("--dy", `${Math.sin(rad) * dist}px`);
+        sp.style.left = cx + "px";
+        sp.style.top = cy + "px";
+        sp.style.fontSize = 0.7 + Math.random() * 0.6 + "rem";
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 750);
+      }
+    }
+
+    picker.addEventListener("mouseover", (e) => {
+      const el = e.target.closest("i");
+      if (!el || !el.dataset.val) return;
+      // paint up to hovered
+      stars.forEach((s, i) => {
+        s.classList.remove("selected", "hover-state", "burst");
+        if (i < +el.dataset.val) {
+          s.className = "fas fa-star hover-state";
+        } else if (i < selectedStars) {
+          s.className = "fas fa-star selected";
+        } else {
+          s.className = "far fa-star";
+        }
+      });
+    });
+
+    picker.addEventListener("mouseleave", () => paintStars(selectedStars));
+
+    picker.addEventListener("click", (e) => {
+      const el = e.target.closest("i");
+      if (!el || !el.dataset.val) return;
+      selectedStars = +el.dataset.val;
+      // paint selected then add burst on the clicked star
+      paintStars(selectedStars);
+      // burst animation on the clicked star (index = selectedStars-1)
+      const clickedStar = stars[selectedStars - 1];
+      clickedStar.classList.add("burst");
+      clickedStar.addEventListener(
+        "animationend",
+        () => clickedStar.classList.remove("burst"),
+        { once: true },
+      );
+      // spawn sparkles
+      spawnSparkles(clickedStar);
+    });
+
+    /* ────────────────────────────────────────────────────────
+     SUBMIT REVIEW
+     ──────────────────────────────────────────────────────── */
+    document.getElementById("submitReview").addEventListener("click", () => {
+      const name = document.getElementById("reviewerName").value.trim();
+      const comment = document.getElementById("reviewText").value.trim();
+      const msg = document.getElementById("reviewMsg");
+
+      if (!name) {
+        msg.style.color = "#ff9999";
+        msg.textContent = "Please enter your name.";
+        return;
+      }
+      if (!selectedStars) {
+        msg.style.color = "#ff9999";
+        msg.textContent = "Please select a star rating.";
+        return;
+      }
+      if (!comment) {
+        msg.style.color = "#ff9999";
+        msg.textContent = "Please write a comment.";
+        return;
+      }
+
+      const now = new Date();
+      const date = now.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+
+      reviews.push({ name, stars: selectedStars, comment, date });
+      saveReviews(reviews);
+
+      renderAvg(reviews);
+      renderReviews(reviews);
+
+      // Reset form
+      document.getElementById("reviewerName").value = "";
+      document.getElementById("reviewText").value = "";
+      selectedStars = 0;
+      stars.forEach((s) => {
+        s.className = "far fa-star";
+      });
+
+      msg.style.color = "#8dffc3";
+      msg.textContent = "✓ Thank you! Your review has been added.";
+      setTimeout(() => (msg.textContent = ""), 3500);
+    });
+  </script>
+  <!-- PDF.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- ══════════════════════════════════════════════
+       PDF READER LOGIC  (PDF.js canvas renderer)
+  ═══════════════════════════════════════════════ -->
+  <script>
+  (function () {
+    // Point PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    /* ── DOM refs ── */
+    const overlay       = document.getElementById("pdfReaderOverlay");
+    const spinner       = document.getElementById("readerSpinner");
+    const spinnerMsg    = document.getElementById("spinnerMsg");
+    const canvas        = document.getElementById("pdfCanvas");
+    const ctx           = canvas.getContext("2d");
+    const titleEl       = document.getElementById("readerBookTitle");
+    const fileNameEl    = document.getElementById("statusFileName");
+    const totalPagesEl  = document.getElementById("totalPages");
+    const pageInput     = document.getElementById("pageInput");
+    const zoomSelect    = document.getElementById("zoomSelect");
+    const tbClose       = document.getElementById("tbClose");
+    const tbFullscreen  = document.getElementById("tbFullscreen");
+    const tbDownload    = document.getElementById("tbDownload");
+    const tbZoomIn      = document.getElementById("tbZoomIn");
+    const tbZoomOut     = document.getElementById("tbZoomOut");
+    const tbPrevPage    = document.getElementById("tbPrevPage");
+    const tbNextPage    = document.getElementById("tbNextPage");
+
+    /* ── State ── */
+    let pdfDoc       = null;
+    let currentPage  = 1;
+    let currentScale = 1.0;
+    let currentTitle = "";
+    let currentUrl   = null;
+    let renderTask   = null;
+    const ZOOM_STEPS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+    const ZOOM_LABELS = ["50%", "75%", "100%", "125%", "150%", "200%"];
+
+    /* ── Render a page ── */
+    async function renderPage(pageNum) {
+      if (!pdfDoc) return;
+      if (renderTask) { renderTask.cancel(); renderTask = null; }
+
+      showSpinner("Rendering page…");
+
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale: currentScale });
+
+      canvas.width  = viewport.width;
+      canvas.height = viewport.height;
+
+      renderTask = page.render({ canvasContext: ctx, viewport });
+      try {
+        await renderTask.promise;
+      } catch (e) {
+        if (e?.name !== "RenderingCancelledException") console.warn(e);
+        return;
+      }
+      renderTask = null;
+      hideSpinner();
+
+      // Sync toolbar state
+      pageInput.value = pageNum;
+      tbPrevPage.disabled = pageNum <= 1;
+      tbNextPage.disabled = pageNum >= pdfDoc.numPages;
+    }
+
+    /* ── Open reader ── */
+    async function openReader(pdfUrl, bookTitle) {
+      currentUrl   = pdfUrl;
+      currentTitle = bookTitle || "Book";
+      currentPage  = 1;
+      currentScale = 1.0;
+      pdfDoc       = null;
+
+      titleEl.textContent    = currentTitle;
+      fileNameEl.textContent = decodeURIComponent(pdfUrl.split("/").pop());
+      totalPagesEl.textContent = "—";
+      pageInput.value = "1";
+      zoomSelect.value = "100";
+      tbPrevPage.disabled = true;
+      tbNextPage.disabled = true;
+
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      showSpinner("Loading PDF…");
+
+      try {
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        pdfDoc = await loadingTask.promise;
+        totalPagesEl.textContent = pdfDoc.numPages;
+        tbNextPage.disabled = pdfDoc.numPages <= 1;
+        await renderPage(1);
+      } catch (err) {
+        spinnerMsg.textContent = "❌ Failed to load PDF.";
+        console.error(err);
+      }
+    }
+
+    /* ── Close ── */
+    function closeReader() {
+      overlay.classList.remove("open", "fullscreen");
+      document.body.style.overflow = "";
+      if (renderTask) { renderTask.cancel(); renderTask = null; }
+      setTimeout(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pdfDoc = null;
+      }, 320);
+    }
+
+    /* ── Spinner helpers ── */
+    function showSpinner(msg) {
+      spinnerMsg.textContent = msg || "Loading…";
+      spinner.style.display = "flex";
+      spinner.style.opacity = "1";
+    }
+    function hideSpinner() {
+      spinner.style.opacity = "0";
+      setTimeout(() => { spinner.style.display = "none"; }, 280);
+    }
+
+    /* ── Navigation ── */
+    async function goToPage(n) {
+      if (!pdfDoc) return;
+      n = Math.max(1, Math.min(n, pdfDoc.numPages));
+      currentPage = n;
+      await renderPage(currentPage);
+    }
+
+    tbPrevPage.addEventListener("click", () => goToPage(currentPage - 1));
+    tbNextPage.addEventListener("click", () => goToPage(currentPage + 1));
+
+    pageInput.addEventListener("change", () => {
+      const v = parseInt(pageInput.value, 10);
+      if (!isNaN(v)) goToPage(v);
+      else pageInput.value = currentPage;
+    });
+    pageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") pageInput.blur();
+    });
+
+    /* ── Zoom ── */
+    function findZoomIdx() {
+      let best = 2; // default 1.0
+      let diff = Infinity;
+      ZOOM_STEPS.forEach((s, i) => {
+        const d = Math.abs(s - currentScale);
+        if (d < diff) { diff = d; best = i; }
+      });
+      return best;
+    }
+
+    async function applyScale(scale) {
+      currentScale = scale;
+      // sync select
+      const idx = ZOOM_STEPS.indexOf(scale);
+      zoomSelect.value = idx >= 0 ? ZOOM_LABELS[idx].replace("%","") : Math.round(scale*100);
+      await renderPage(currentPage);
+    }
+
+    zoomSelect.addEventListener("change", () => {
+      const val = parseFloat(zoomSelect.value) / 100;
+      applyScale(val);
+    });
+    tbZoomIn.addEventListener("click", () => {
+      const idx = findZoomIdx();
+      if (idx < ZOOM_STEPS.length - 1) applyScale(ZOOM_STEPS[idx + 1]);
+    });
+    tbZoomOut.addEventListener("click", () => {
+      const idx = findZoomIdx();
+      if (idx > 0) applyScale(ZOOM_STEPS[idx - 1]);
+    });
+
+    /* ── Fullscreen ── */
+    tbFullscreen.addEventListener("click", () => {
+      const isFs = overlay.classList.toggle("fullscreen");
+      tbFullscreen.innerHTML = isFs
+        ? '<i class="bx bx-exit-fullscreen"></i>'
+        : '<i class="bx bx-fullscreen"></i>';
+    });
+
+    /* ── Download ── */
+    tbDownload.addEventListener("click", () => {
+      if (!currentUrl) return;
+      const a = document.createElement("a");
+      a.href = currentUrl;
+      a.download = currentTitle + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    /* ── Keyboard ── */
+    document.addEventListener("keydown", (e) => {
+      if (!overlay.classList.contains("open")) return;
+      if (document.activeElement === pageInput) return;
+      if (e.key === "Escape")                          closeReader();
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft"  || e.key === "ArrowUp")   goToPage(currentPage - 1);
+    });
+
+    tbClose.addEventListener("click", closeReader);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeReader();
+    });
+
+    /* ── Expose globally ── */
+    window.openPdfReader = openReader;
+  })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISSAT-Lib — Study Plan Planner</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&family=Story+Script&family=UnifrakturCook:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&family=Story+Script&family=UnifrakturCook:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/planner.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="pl-header">
+      <div class="pl-header-logo">
+        <div class="pl-logo-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h1 class="abc3">BOOK-ORA</h1>
+      </div>
+
+      <nav class="pl-nav" id="plNav" style="font-weight: bold">
+        <a class="pl-nav-item" href="home.html"
+          ><i class="fa-solid fa-house">&nbsp;</i> Home</a
+        >
+        <a class="pl-nav-item" href="library.html"
+          ><i class="fa-solid fa-book">&nbsp;</i> Books</a
+        >
+        <a class="pl-nav-item" href="chat.html"
+          ><i class="fa-solid fa-comments">&nbsp;</i> Chat-Ora</a
+        >
+        <a class="pl-nav-item" href="community.html"
+          ><i class="fa-solid fa-users">&nbsp;</i> Community</a
+        >
+        <a class="pl-nav-item active" href="planner.html"
+          ><i class="fa-solid fa-calendar-check">&nbsp;</i> Planning</a
+        >
+      </nav>
+
+      <div class="pl-header-right">
+        <div class="pl-user-pill" id="plUserPill">
+          <div class="pl-avatar" id="sidebarAvatar">?</div>
+          <div class="pl-user-info">
+            <span class="pl-user-name" id="sidebarName">Guest</span>
+            <span class="pl-user-role" id="sidebarRole">—</span>
+          </div>
+          <i class="fa-solid fa-caret-down pl-caret"></i>
+          <div class="pl-dropdown" id="plDropdown">
+            <a href="profil.html"
+              ><i class="fa-solid fa-user"></i> My Profile</a
+            >
+            <a href="about.html"
+              ><i class="fa-solid fa-circle-info"></i> About</a
+            >
+            <a href="#" id="logoutBtn"
+              ><i class="fa-solid fa-right-from-bracket"></i> Logout</a
+            >
+          </div>
+        </div>
+        <button class="pl-hamburger" id="plHamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- Header -->
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Study Plan <span>Planner</span> 🚀</h1>
+          <p>Plan your study, stay focused, achieve your goals.</p>
+        </div>
+        <div class="header-decos">
+          <span style="font-size: 40px">🔮</span>
+          <span
+            style="font-size: 32px; position: relative; left: 60px; top: -5px"
+            >🪐</span
+          >
+          <span
+            style="
+              font-size: 16px;
+              color: var(--yellow);
+              position: absolute;
+              left: -30px;
+              top: 30px;
+            "
+            >✦</span
+          >
+        </div>
+        <button class="create-btn" id="openEventBtn">
+          <i class="fa-solid fa-plus"></i> Add Event
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+          <div>
+            <div class="stat-label">Study Time</div>
+            <div class="stat-value" id="statStudyTime">—</div>
+            <div class="stat-sub neutral" id="statStudyPct">This week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <div class="stat-label">Tasks Completed</div>
+            <div class="stat-value" id="statTasks">—</div>
+            <div class="stat-sub positive" id="statTasksPct">—</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-fire"></i></div>
+          <div>
+            <div class="stat-label">Study Streak</div>
+            <div class="stat-value" id="statStreak">—</div>
+            <div class="stat-sub neutral">Keep it up! 🔥</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div>
+            <div class="stat-label">Books</div>
+            <div class="stat-value" id="statBooks">—</div>
+            <div class="stat-sub neutral">Active this term</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fa-solid fa-bullseye"></i></div>
+          <div>
+            <div class="stat-label">Reading Goals</div>
+            <div class="stat-value" id="statGoals">—</div>
+            <div class="stat-sub neutral">Keep reading! 📚</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content grid -->
+      <div class="content-grid">
+        <!-- LEFT -->
+        <div class="left-col">
+          <!-- Calendar -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-regular fa-calendar"></i> Task Calendar
+              </div>
+              <div style="display: flex; align-items: center; gap: 4px">
+                <div class="cal-nav">
+                  <button id="prevMonth">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button id="nextMonth">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+                <span class="cal-month" id="calMonth">May 2026</span>
+                <button class="today-btn" id="todayBtn">Today</button>
+              </div>
+            </div>
+            <table class="cal-table">
+              <thead>
+                <tr>
+                  <th>Sun</th>
+                  <th>Mon</th>
+                  <th>Tue</th>
+                  <th>Wed</th>
+                  <th>Thu</th>
+                  <th>Fri</th>
+                  <th>Sat</th>
+                </tr>
+              </thead>
+              <tbody id="calBody"></tbody>
+            </table>
+            <div class="cal-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #8b5cf6"></div>
+                Study
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #22c55e"></div>
+                Reading
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #3b82f6"></div>
+                Review
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #fbbf24"></div>
+                Practice
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #f472b6"></div>
+                Group
+              </div>
+            </div>
+          </div>
+
+          <!-- Streak -->
+          <div class="streak-card">
+            <span class="streak-icon">🔥</span>
+            <div class="streak-info">
+              <div class="streak-label">Study Streak</div>
+              <div class="streak-val" id="streakVal">—</div>
+              <div class="streak-best" id="streakBest">Best: —</div>
+            </div>
+            <div class="streak-msg">
+              <p id="streakMsg">Loading…</p>
+              <span>Keep the momentum going.</span>
+            </div>
+            <div class="streak-days" id="streakDays"></div>
+          </div>
+
+          <!-- Books -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-book-open"></i> Your Books
+              </div>
+              <a class="view-all" href="#" id="openReadingBtn">+ Add Book</a>
+            </div>
+            <div class="books-grid" id="booksGrid">
+              <button class="add-book-btn" id="addBookBtn">
+                <i class="fa-solid fa-plus"></i><span>Add Book</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-col">
+          <!-- Notes -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 12px">
+              <i class="fa-solid fa-pencil"></i> Add Note
+            </div>
+            <textarea
+              class="note-textarea"
+              id="noteInput"
+              placeholder="Write your note here…"
+            ></textarea>
+            <button class="add-note-btn" id="addNoteBtn">Add Note</button>
+            <div style="clear: both"></div>
+            <div class="saved-notes" id="savedNotes"></div>
+          </div>
+
+          <!-- Reading Goals -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-book-bookmark"></i> Reading Goals
+              </div>
+              <a class="view-all" href="#" id="openReadingBtn2">+ Add</a>
+            </div>
+            <div id="readingGoalsList"></div>
+          </div>
+
+          <!-- Study Time -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-regular fa-clock"></i> Study Time
+                <span
+                  style="color: var(--muted); font-weight: 500; font-size: 12px"
+                  >(This Week)</span
+                >
+              </div>
+            </div>
+            <div class="study-time-big" id="studyTimeBig">
+              — <span id="studyGoalLabel">/ — goal</span>
+            </div>
+            <div class="st-bar">
+              <div class="st-fill" id="studyFill" style="width: 0%"></div>
+            </div>
+            <div class="st-pct" id="studyPct">—% of your goal</div>
+            <div class="log-time-row">
+              <input
+                type="number"
+                id="logMinutes"
+                placeholder="Minutes"
+                min="1"
+                max="999"
+              />
+              <input type="text" id="logSubject" placeholder="Subject (opt.)" />
+              <button class="log-btn" id="logTimeBtn">Log</button>
+            </div>
+          </div>
+
+          <!-- Tasks -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-check-square"></i> Tasks
+              </div>
+            </div>
+            <div id="taskList"></div>
+            <div class="add-task-row">
+              <input type="text" id="taskInput" placeholder="New task…" />
+              <select id="taskPriority">
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+              <button class="add-task-btn" id="addTaskBtn">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── MODAL: Add Calendar Event ─────────────────────────────────────── -->
+    <div class="modal-overlay" id="eventModal">
+      <div class="modal">
+        <h3>📅 Add Calendar Event</h3>
+        <label>Date</label>
+        <input type="date" id="evDate" />
+        <label>Label</label>
+        <input type="text" id="evLabel" placeholder="e.g. Algorithms Study" />
+        <label>Type</label>
+        <select id="evType">
+          <option value="study">Study Time</option>
+          <option value="reading">Reading</option>
+          <option value="review">Review</option>
+          <option value="practice">Practice</option>
+          <option value="group">Group Study</option>
+        </select>
+        <label>Time (optional)</label>
+        <input type="text" id="evTime" placeholder="e.g. 09:00 – 11:00" />
+        <div class="modal-actions">
+          <button class="btn-cancel" id="closeEventModal">Cancel</button>
+          <button class="btn-save" id="saveEventBtn">Save Event</button>
+        </div>
+        <div id="eventMsg"></div>
+      </div>
+    </div>
+
+    <!-- ── MODAL: Add Reading Goal / Book ────────────────────────────────── -->
+    <div class="modal-overlay" id="readingModal">
+      <div class="modal">
+        <h3>📚 Add Book / Reading Goal</h3>
+        <label>Title *</label>
+        <input type="text" id="rgTitle" placeholder="Book title" />
+        <label>Author</label>
+        <input type="text" id="rgAuthor" placeholder="Author name" />
+        <label>Total Pages</label>
+        <input type="number" id="rgTotal" placeholder="e.g. 400" min="1" />
+        <label>Pages Already Read</label>
+        <input type="number" id="rgRead" placeholder="e.g. 100" min="0" />
+        <label>Cover Emoji</label>
+        <input type="text" id="rgEmoji" placeholder="📖" maxlength="4" />
+        <div class="modal-actions">
+          <button class="btn-cancel" id="closeReadingModal">Cancel</button>
+          <button class="btn-save" id="saveReadingBtn">Save</button>
+        </div>
+        <div id="readingMsg"></div>
+      </div>
+    </div>
+    <script src="../js/planner.js"></script>
+    <script>
+      // Hamburger toggle
+      const ham = document.getElementById("plHamburger");
+      const nav = document.getElementById("plNav");
+      ham.addEventListener("click", () => {
+        nav.classList.toggle("open");
+        ham.classList.toggle("open");
+      });
+      // Dropdown toggle
+      const pill = document.getElementById("plUserPill");
+      const drop = document.getElementById("plDropdown");
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        drop.classList.toggle("open");
+      });
+      document.addEventListener("click", () => drop.classList.remove("open"));
+    </script>
+  </body>
+</html>

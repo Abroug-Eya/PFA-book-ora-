@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOOK-ORA — About</title>
+
+    <link rel="stylesheet" href="../css/home.css" />
+    <link
+      href="https://fonts.cdnfonts.com/css/great-day-personal-use-2"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── About page styles ─────────────────────────────────── */
+
+      .about-hero {
+        background: linear-gradient(
+          135deg,
+          #4e0d0d 0%,
+          #800020 50%,
+          #c0392b 100%
+        );
+        color: #fff;
+        text-align: center;
+        padding: 70px 2rem 50px;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .about-hero-title {
+        font-family: "Fascinate Inline", system-ui;
+        font-size: 3rem;
+        margin-bottom: 0.9rem;
+        position: relative;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+      .about-hero-sub {
+        font-size: 1.1rem;
+        max-width: 540px;
+        margin: 0 auto 1.8rem;
+        opacity: 0.9;
+        line-height: 1.7;
+        position: relative;
+      }
+      .about-hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border-radius: 30px;
+        padding: 8px 24px;
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+        position: relative;
+      }
+
+      /* Stats bar */
+      .about-stats-bar {
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(78, 13, 13, 0.12);
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .about-stat {
+        flex: 1;
+        min-width: 130px;
+        text-align: center;
+        padding: 1.8rem 1.2rem;
+        border-right: 1px solid #f0e8e0;
+      }
+      .about-stat:last-child {
+        border-right: none;
+      }
+      .about-stat-num {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #4e0d0d;
+        display: block;
+        line-height: 1;
+      }
+      .about-stat-label {
+        font-size: 0.85rem;
+        color: #999;
+        margin-top: 4px;
+        display: block;
+      }
+
+      /* Sections */
+      .about-section {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3.5rem 2rem;
+      }
+      .about-section + .about-section {
+        border-top: 1px solid #f0e8e0;
+      }
+      .section-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c0392b;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      .about-section h2 {
+        font-size: 1.8rem;
+        color: #4e0d0d;
+        margin-bottom: 0.8rem;
+        font-family: "Fascinate", system-ui;
+      }
+      .about-section p {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        max-width: 650px;
+      }
+
+      /* Features grid */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.2rem;
+        margin-top: 1.8rem;
+      }
+      .feature-card {
+        background: #fff;
+        border: 1.5px solid #f0e8e0;
+        border-radius: 14px;
+        padding: 1.5rem 1.3rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(78, 13, 13, 0.04);
+      }
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(78, 13, 13, 0.11);
+        border-color: #c0392b;
+      }
+      .feature-icon-wrap {
+        width: 46px;
+        height: 46px;
+        background: linear-gradient(135deg, #fdf6ec, #f5e6c8);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.9rem;
+        font-size: 1.2rem;
+        color: #4e0d0d;
+      }
+      .feature-card h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #4e0d0d;
+        margin-bottom: 0.4rem;
+      }
+      .feature-card p {
+        font-size: 0.85rem;
+        color: #888;
+        line-height: 1.6;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      /* Values strip */
+      .values-strip {
+        background: linear-gradient(135deg, #4e0d0d, #800020);
+        padding: 2.5rem 2rem;
+        text-align: center;
+        color: #fff;
+      }
+      .values-strip h2 {
+        font-family: "Fascinate", system-ui;
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+      }
+      .values-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        max-width: 750px;
+      }
+      .values-list li {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.25);
+        border-radius: 30px;
+        padding: 8px 20px;
+        font-size: 0.9rem;
+      }
+
+      /* Team */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-top: 1.8rem;
+      }
+      .team-row-2 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        max-width: 75%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .team-card {
+        background: #fff;
+        border: 1.5px solid #f0e8e0;
+        border-radius: 18px;
+        padding: 2.2rem 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+      .team-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(78, 13, 13, 0.1);
+        border-color: #c0392b;
+      }
+      .team-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0 auto 1.2rem;
+        border: 3px solid #f5e6c8;
+        background: #fdf6ec;
+        color: #4e0d0d;
+        overflow: hidden;
+      }
+      .team-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .team-card h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #4e0d0d;
+        margin-bottom: 5px;
+      }
+      .team-card p {
+        font-size: 0.88rem;
+        color: #aaa;
+        margin: 0;
+        max-width: 100%;
+      }
+      .team-tag {
+        display: inline-block;
+        margin-top: 8px;
+        background: #fdf6ec;
+        color: #c0392b;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        border: 1px solid #f5e6c8;
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1rem;
+        margin-top: 1.8rem;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fdf6ec;
+        border: 1.5px solid #f0e8e0;
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+      }
+      .contact-item i {
+        font-size: 1.3rem;
+        color: #c0392b;
+        flex-shrink: 0;
+      }
+      .contact-item-label {
+        font-size: 0.74rem;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        display: block;
+      }
+      .contact-item-value {
+        font-size: 0.85rem;
+        color: #4e0d0d;
+        font-weight: 600;
+        display: block;
+        margin-top: 1px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .about-hero-title {
+          font-size: 2rem;
+        }
+        .about-stat {
+          min-width: 110px;
+          padding: 1.2rem 0.8rem;
+        }
+        .about-stat-num {
+          font-size: 1.6rem;
+        }
+        .about-section h2 {
+          font-size: 1.4rem;
+        }
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .team-row-2 {
+          grid-template-columns: repeat(2, 1fr);
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 480px) {
+        .about-hero {
+          padding: 45px 1rem 35px;
+        }
+        .about-hero-title {
+          font-size: 1.5rem;
+        }
+        .about-section {
+          padding: 2rem 1rem;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-row-2 {
+          grid-template-columns: 1fr;
+          max-width: 100%;
+        }
+      }
+
+      /* ── VIDEO DEMO SECTION ── */
+      .video-demo-section {
+        background: linear-gradient(135deg, #fdfaf7 0%, #fdf6ec 100%);
+        border-top: 1px solid #f0e8e0;
+      }
+
+      .video-wrapper {
+        position: relative;
+        margin-top: 2rem;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(78, 13, 13, 0.15);
+        border: 2px solid #f0e8e0;
+        background: #1a1a1a;
+        aspect-ratio: 16 / 9;
+        cursor: pointer;
+      }
+
+      .video-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          #1a0a0a 0%,
+          #3a1010 50%,
+          #1a0a0a 100%
+        );
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+      }
+
+      /* animated background dots */
+      .video-placeholder::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          rgba(192, 57, 43, 0.12) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        animation: bgScroll 20s linear infinite;
+      }
+
+      @keyframes bgScroll {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 56px 56px;
+        }
+      }
+
+      .play-btn-outer {
+        position: relative;
+        z-index: 2;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: rgba(192, 57, 43, 0.2);
+        border: 2px solid rgba(192, 57, 43, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        animation: pulse 2.5s ease-in-out infinite;
+      }
+
+      .video-wrapper:hover .play-btn-outer {
+        background: rgba(192, 57, 43, 0.4);
+        border-color: #c0392b;
+        transform: scale(1.1);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 18px rgba(192, 57, 43, 0);
+        }
+      }
+
+      .play-btn-inner {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #c0392b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        color: #fff;
+        padding-left: 4px; /* optical alignment for triangle */
+      }
+
+      .video-placeholder-text {
+        position: relative;
+        z-index: 2;
+        margin-top: 1.5rem;
+        text-align: center;
+      }
+
+      .video-placeholder-text h3 {
+        font-family: "Fascinate", system-ui;
+        font-size: 1.1rem;
+        color: #fff;
+        margin-bottom: 0.4rem;
+      }
+
+      .video-placeholder-text p {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.45);
+        max-width: 100%;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      /* Badge strip below video */
+      .video-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1.5rem;
+        justify-content: center;
+      }
+
+      .video-tag {
+        background: #fff;
+        border: 1.5px solid #f0e8e0;
+        border-radius: 30px;
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        color: #4e0d0d;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .video-tag i {
+        color: #c0392b;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="men_head">
+      <div class="title">
+        <a href="home.html" class="logo">
+          <img src="../photos/logo_issat.png" alt="logo" />
+        </a>
+        <h1 class="abc">BOOK-ORA</h1>
+      </div>
+      <ul class="navbar">
+        <li>
+          <a href="home.html"><i class="fa-solid fa-house">&nbsp;</i>Home</a>
+        </li>
+        <li>
+          <a href="library.html"><i class="fa-solid fa-book">&nbsp;</i>Books</a>
+        </li>
+        <li>
+          <a href="chat.html"
+            ><i class="fa-solid fa-comments">&nbsp;</i>Chat-Ora</a
+          >
+        </li>
+        <li>
+          <a href="community.html"
+            ><i class="fa-solid fa-users">&nbsp;</i>Community</a
+          >
+        </li>
+        <li>
+          <a href="planner.html"
+            ><i class="fa-solid fa-calendar-check">&nbsp;</i>Planning</a
+          >
+        </li>
+      </ul>
+      <div class="profil">
+        <div class="profile-avatar" id="profileSection"></div>
+      </div>
+      <img
+        src="../photos/menu-btn.png"
+        alt="menu hamburger"
+        class="menu-humburger"
+      />
+    </header>
+
+    <!-- HERO -->
+    <section class="about-hero">
+      <h1 class="about-hero-title">About BOOK-ORA</h1>
+      <p class="about-hero-sub">
+        The academic resource hub built for the ISSAT community — books, AI
+        assistance, and collaboration, all in one place.
+      </p>
+      <span class="about-hero-badge"
+        >✨ Built with passion for ISSAT Kasserine ✨</span
+      >
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="about-stats-bar">
+      <div class="about-stat">
+        <span class="about-stat-num">500+</span>
+        <span class="about-stat-label">Resources</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-num">3 000+</span>
+        <span class="about-stat-label">Students</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-num">50+</span>
+        <span class="about-stat-label">Professors</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-num">2026</span>
+        <span class="about-stat-label">Founded</span>
+      </div>
+    </div>
+
+    <!-- MISSION -->
+    <section class="about-section">
+      <p class="section-eyebrow">Our Mission</p>
+      <h2>Knowledge, shared freely</h2>
+      <p>
+        BOOK-ORA gives every student and professor at ISSAT free access to
+        books, course notes, and past exams — combined with AI chat, a community
+        forum, and a study planner, all in one place.
+      </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="about-section" style="background: #fdfaf7">
+      <p class="section-eyebrow">What We Offer</p>
+      <h2>Everything you need to succeed</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-book"></i></div>
+          <h3>Digital Library</h3>
+          <p>
+            Hundreds of books, lecture notes, and course materials across all
+            fields.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3>Chat-Ora AI</h3>
+          <p>An AI assistant to help you study and find resources instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="fa-solid fa-users"></i></div>
+          <h3>Community Hub</h3>
+          <p>Post questions, share ideas, and connect with fellow students.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <h3>Study Planner</h3>
+          <p>Set goals, track tasks, and maintain your study streak.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <div class="values-strip">
+      <h2>Our Values</h2>
+      <ul class="values-list">
+        <li>📖 Open Knowledge</li>
+        <li>🤝 Collaboration</li>
+        <li>🎓 Academic Excellence</li>
+        <li>💡 Innovation</li>
+        <li>🌍 Inclusivity</li>
+      </ul>
+    </div>
+
+    <!-- TEAM -->
+    <section class="about-section">
+      <p class="section-eyebrow">The Team</p>
+      <h2>Who built this</h2>
+      <p>BOOK-ORA is proudly built by students of ISSAT Kasserine.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/elies.jpg"
+              alt="Elies"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'EL';
+              "
+            />
+          </div>
+          <h3>Elies</h3>
+          <p> Full Stack Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/dhia.jpg"
+              alt="Dhia"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'DH';
+              "
+            />
+          </div>
+          <h3>Dhia</h3>
+          <p>Full Stack Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/eya.jpg"
+              alt="Eya"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'EY';
+              "
+            />
+          </div>
+          <h3>Eya</h3>
+          <p>Front-end Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/achref.jpg"
+              alt="Achref"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'AC';
+              "
+            />
+          </div>
+          <h3>Achref</h3>
+          <p>Frontend Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+      </div>
+
+      <div class="team-row-2">
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/amin.jpg"
+              alt="Amin"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'AM';
+              "
+            />
+          </div>
+          <h3>Amin</h3>
+          <p>Front-end Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/louay.jpg"
+              alt="Louay"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'LO';
+              "
+            />
+          </div>
+          <h3>Louay</h3>
+          <p>Front-end Developer</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img
+              src="../photos/yakin.jpg"
+              alt="Yakin"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.textContent = 'YK';
+              "
+            />
+          </div>
+          <h3>Yakin</h3>
+          <p>Conception</p>
+          <span class="team-tag">Book-Ora Member</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO DEMO -->
+  <section class="about-section video-demo-section">
+  <p class="section-eyebrow">See It In Action</p>
+  <h2>Watch the Demo</h2>
+  <p>
+    Get a quick look at everything BOOK-ORA has to offer — from the digital
+    library to AI chat and beyond.
+  </p>
+
+  <div class="video-wrapper">
+    <video controls autoplay muted loop class="demo-video">
+      <source src="../photos/test.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="video-tags">
+    <span class="video-tag"><i class="fa-solid fa-book"></i> Digital Library</span>
+    <span class="video-tag"><i class="fa-solid fa-comments"></i> Chat-Ora AI</span>
+    <span class="video-tag"><i class="fa-solid fa-users"></i> Community</span>
+    <span class="video-tag"><i class="fa-solid fa-calendar-check"></i> Study Planner</span>
+  </div>
+</section>
+
+    <!-- CONTACT -->
+    <section class="about-section" style="background: #fdfaf7">
+      <p class="section-eyebrow">Contact</p>
+      <h2>Get in touch</h2>
+      <p>
+        Happy to hear from students, professors, or anyone interested in
+        BOOK-ORA.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-value">issatkas@issatkas.rnu.tn</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <span class="contact-item-label">Phone</span>
+            <span class="contact-item-value">777 418 256</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-globe"></i>
+          <div>
+            <span class="contact-item-label">Website</span>
+            <span class="contact-item-value">issatkas.rnu.tn</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-map-pin"></i>
+          <div>
+            <span class="contact-item-label">Address</span>
+            <span class="contact-item-value">ISSAT Kasserine, Tunisia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-content">
+        <h3 id="abc3">✨ BOOK-ORA ✨</h3>
+        <p>We Offer This Work To ISSAT Community</p>
+        <a href="https://maps.app.goo.gl/SiKcX4Z9uEmpLJpW8">
+          <img src="../photos/logo_issat.png" class="footer-img" />
+        </a>
+        <h4>Contact Us</h4>
+        <p class="footer-subtitle">Follow us on social media</p>
+        <div class="footer-social">
+          <a
+            href="https://www.facebook.com/profile.php?id=100057318975490&locale=fr_FR"
+            target="_blank"
+            class="social-link"
+          >
+            <i class="bx bxl-facebook"></i><span>Facebook</span>
+          </a>
+          <a href="https://issatkas.rnu.tn/" class="social-link">
+            <i class="bx bxl-google"></i><span>Google</span>
+          </a>
+          <a href="#" class="social-link">
+            <i class="bx bx-mail-send"></i><span>Email</span>
+          </a>
+          <a
+            href="https://www.google.com/maps?ll=35.166564,8.778587&z=17&t=m&hl=fr-FR&gl=US&mapclient=embed&cid=12648638112638243625"
+            class="social-link"
+          >
+            <i class="bx bx-map-pin"></i><span>Adresse</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 Book-Ora / Tel:777418256 Fax:7741825
+          Email:issatkas@issatkas.rnu.tn. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop">
+      <i class="bx bx-up-arrow-alt"></i>
+    </div>
+
+    <script>
+      const menuHamburger = document.querySelector(".menu-humburger");
+      const navLinks = document.querySelector(".navbar");
+      const profil = document.querySelector(".profil");
+      menuHamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile-menu");
+        profil.classList.toggle("mobile-menu");
+      });
+      const scrollTopBtn = document.getElementById("scrollTop");
+      window.addEventListener("scroll", () => {
+        scrollTopBtn.classList.toggle("active", window.scrollY > 300);
+      });
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Profile dropdown
+      document.addEventListener("DOMContentLoaded", () => {
+        const profileSection = document.getElementById("profileSection");
+        const isLoggedIn =
+          localStorage.getItem("isLoggedIn") === "true" ||
+          sessionStorage.getItem("isLoggedIn") === "true";
+        const user = JSON.parse(
+          localStorage.getItem("user") ||
+            sessionStorage.getItem("user") ||
+            "null",
+        );
+
+        if (isLoggedIn && user) {
+          profileSection.innerHTML = `
+            <div class="user-info">
+              <img src="../photos/profil.jpg" alt="Profile" />
+              <div class="user-name-display">
+                <span class="greeting">Logged in as</span>
+                <span class="full-name">${user.firstName} ${user.lastName}</span>
+                <span class="role-badge">${user.userRole || "member"}</span>
+              </div>
+              <i class="bx bx-caret-down arrow-icon"></i>
+              <div class="dropdown-menu">
+                <ul>
+                  <li><a href="profil.html"><i class="bx bx-user"></i> My Profile</a></li>
+                  <li><a href="about.html"><i class="bx bx-info-circle"></i> About</a></li>
+                  <li><a href="#" id="logoutBtn" class="logout-btn"><i class="bx bx-log-out"></i> Log Out</a></li>
+                </ul>
+              </div>
+            </div>
+          `;
+          document
+            .getElementById("logoutBtn")
+            .addEventListener("click", (e) => {
+              e.preventDefault();
+              localStorage.removeItem("user");
+              localStorage.removeItem("isLoggedIn");
+              sessionStorage.removeItem("user");
+              sessionStorage.removeItem("isLoggedIn");
+              window.location.href = "login.html";
+            });
+        } else {
+          profileSection.innerHTML = `
+            <img src="../photos/profil.jpg" alt="Profile" />
+            <h1>Profil</h1>
+            <i class="bx bx-caret-down arrow-icon"></i>
+            <div class="dropdown-menu">
+              <ul>
+                <li><a href="login.html"><i class="bx bx-log-in"></i> Log in</a></li>
+                <li><a href="register.html"><i class="bx bx-user-plus"></i> Sign Up</a></li>
+                <li><a href="profil.html"><i class="bx bx-user"></i> Profile</a></li>
+                <li><a href="about.html"><i class="bx bx-info-circle"></i> About</a></li>
+              </ul>
+            </div>
+          `;
+        }
+      });
+    </script>
+  </body>
+</html>

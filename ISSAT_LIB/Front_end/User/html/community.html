@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOOK-ORA - Community</title>
+
+    <!-- Reuse homepage stylesheet for header/footer consistency -->
+    <link rel="stylesheet" href="../css/home.css" />
+    <!-- Community-specific styles -->
+    <link rel="stylesheet" href="../css/community.css" />
+
+    <!-- Same fonts as homepage -->
+    <link
+      href="https://fonts.cdnfonts.com/css/great-day-personal-use-2"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&family=Story+Script&family=UnifrakturCook:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ================================================================
+         HEADER — copied exactly from home.html (no modifications)
+         ================================================================ -->
+    <header class="men_head">
+      <div class="title">
+        <a href="home.html" class="logo">
+          <img src="../photos/logo_issat.png" alt="logo" />
+        </a>
+        <h1 class="abc">BOOK-ORA</h1>
+      </div>
+
+      <ul class="navbar">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="library.html">Books</a></li>
+        <li><a href="chat.html">Chat-Ora</a></li>
+        <li><a href="community.html" class="nav-active">Community</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+
+      <div class="profil">
+        <div class="profile-avatar" id="profileSection"></div>
+      </div>
+      <img
+        src="../photos/menu-btn.png"
+        alt="menu hamburger"
+        class="menu-humburger"
+      />
+    </header>
+
+    <!-- ================================================================
+         COMMUNITY BANNER
+         ================================================================ -->
+    <section class="community-banner">
+      <div class="banner-bg-pattern"></div>
+      <div class="banner-content">
+        <h1 class="banner-title">Community Hub</h1>
+        <p class="banner-subtitle">
+          Share ideas · Ask questions · Connect with fellow students
+        </p>
+        <div class="banner-stats">
+          <div class="banner-stat">
+            <i class="bx bx-news"></i>
+            <strong id="totalPosts">0</strong>
+            <span>Posts</span>
+          </div>
+          <div class="banner-stat-divider"></div>
+          <div class="banner-stat">
+            <i class="bx bx-group"></i>
+            <strong id="totalMembers">0</strong>
+            <span>Members</span>
+          </div>
+          <div class="banner-stat-divider"></div>
+          <div class="banner-stat">
+            <i class="bx bx-chat"></i>
+            <strong id="totalReplies">0</strong>
+            <span>Replies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MAIN CONTENT
+         ================================================================ -->
+    <main class="community-main">
+      <div class="community-layout">
+        <!-- ============================================================
+             FEED COLUMN (left / main)
+             ============================================================ -->
+        <div class="feed-column">
+          <!-- Identity card: who are you? -->
+          <div class="identity-card">
+            <div class="identity-header">
+              <i class="bx bx-user-circle"></i>
+              <span>You're posting as</span>
+            </div>
+            <div class="identity-body">
+              <div class="identity-avatar-preview" id="avatarPreview">?</div>
+              <input
+                type="text"
+                id="currentUserName"
+                class="identity-input"
+                placeholder="Enter your name to get started…"
+                maxlength="40"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+
+          <!-- Create post card -->
+          <div class="create-post-card">
+            <div class="create-post-header">
+              <i class="bx bx-pencil"></i>
+              <h2>Share Something</h2>
+            </div>
+            <form id="postForm" novalidate>
+              <textarea
+                id="postContent"
+                class="post-textarea"
+                placeholder="What's on your mind? Share a resource, ask a question, start a discussion…"
+                rows="4"
+                maxlength="1000"
+              ></textarea>
+              <div class="post-form-footer">
+                <span class="char-count" id="charCount">0 / 1000</span>
+                <button type="submit" class="post-submit-btn">
+                  <i class="bx bx-send"></i>
+                  Post
+                  <span class="score-hint">+10 pts</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Feed header bar -->
+          <div class="feed-header-bar">
+            <h2 class="feed-title"><i class="bx bx-news"></i> Latest Posts</h2>
+            <button class="clear-btn" id="clearBtn">
+              <i class="bx bx-trash"></i> Clear All
+            </button>
+          </div>
+
+          <!-- Posts container -->
+          <div id="postsFeed" class="posts-feed"></div>
+        </div>
+        <!-- /feed-column -->
+
+        <!-- ============================================================
+             SIDEBAR COLUMN (right)
+             ============================================================ -->
+        <aside class="sidebar-column">
+          <!-- Admin view banner (visible only when isAdmin = true) -->
+          <div class="admin-mode-banner" id="adminBanner">
+            <i class="bx bx-shield-quarter"></i>
+            <span>Admin View — Full member details visible</span>
+          </div>
+
+          <!-- Leaderboard card -->
+          <div class="leaderboard-card">
+            <div class="leaderboard-header">
+              <h2><i class="bx bx-trophy"></i> Leaderboard</h2>
+              <span class="leaderboard-sub">Top contributors</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboard">
+              <p class="leaderboard-empty">
+                <i class="bx bx-ghost"></i><br />
+                Start posting to appear here!
+              </p>
+            </div>
+          </div>
+
+          <!-- Scoring rules card -->
+          <div class="scoring-info-card">
+            <h3><i class="bx bx-star"></i> How Scoring Works</h3>
+            <ul class="scoring-rules">
+              <li>
+                <span class="score-tag">+10</span>
+                Create a post
+              </li>
+              <li>
+                <span class="score-tag score-soon">Soon</span>
+                Receive a reply on your post
+              </li>
+              <li>
+                <span class="score-tag score-soon">Soon</span>
+                Your reply gets liked
+              </li>
+            </ul>
+            <p class="scoring-note">
+              <i class="bx bx-info-circle"></i>
+              Scores are saved locally. Connect a backend to sync across
+              devices.
+            </p>
+          </div>
+        </aside>
+        <!-- /sidebar-column -->
+      </div>
+      <!-- /community-layout -->
+    </main>
+
+    <!-- ================================================================
+         FOOTER — copied exactly from home.html (no modifications)
+         ================================================================ -->
+    <footer>
+      <div class="footer-content">
+        <h3 id="abc3">✨ BOOK-ORA ✨</h3>
+        <p>We Offer This Work To ISSAT Community</p>
+        <a href="https://maps.app.goo.gl/SiKcX4Z9uEmpLJpW8">
+          <img src="../photos/logo_issat.png" class="footer-img" />
+        </a>
+        <h4>Contact Us</h4>
+        <p class="footer-subtitle">Follow us on social media</p>
+        <div class="footer-social">
+          <a
+            href="https://www.facebook.com/profile.php?id=100057318975490&locale=fr_FR"
+            target="_blank"
+            class="social-link"
+          >
+            <i class="bx bxl-facebook"></i><span>Facebook</span>
+          </a>
+          <a href="https://issatkas.rnu.tn/" class="social-link">
+            <i class="bx bxl-google"></i><span>Google</span>
+          </a>
+          <a href="#" class="social-link">
+            <i class="bx bx-mail-send"></i><span>Email</span>
+          </a>
+          <a
+            href="https://www.google.com/maps?ll=35.166564,8.778587&z=17&t=m&hl=fr-FR&gl=US&mapclient=embed&cid=12648638112638243625"
+            class="social-link"
+          >
+            <i class="bx bx-map-pin"></i><span>Adresse</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 Book-Ora / Tel:777418256 Fax:7741825
+          Email:issatkas@issatkas.rnu.tn. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+      <i class="bx bx-up-arrow-alt"></i>
+    </div>
+
+    <!-- Hamburger toggle — same inline script as home.html -->
+    <script>
+      const menuHamburger = document.querySelector(".menu-humburger");
+      const navLinks = document.querySelector(".navbar");
+      const profil = document.querySelector(".profil");
+      menuHamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile-menu");
+        profil.classList.toggle("mobile-menu");
+      });
+    </script>
+
+    <script src="../js/community.js"></script>
+  </body>
+</html>

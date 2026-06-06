@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Users</title>
+    <link rel="stylesheet" href="../css/home.css" />
+    <link rel="stylesheet" href="../css/users.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <aside id="aside">
+      <div class="profile">
+        <span class="avatar">A</span>
+        <div>
+          <h3>Admin Name</h3>
+          <small>Administrator</small>
+        </div>
+      </div>
+
+      <div class="nav-label">Menu</div>
+      <nav>
+        <a href="home.html">
+          <span class="nav-icon">⌂</span>
+          <span>Home</span>
+        </a>
+        <a href="books.html">
+          <span class="nav-icon">⊟</span>
+          <span>Books</span>
+        </a>
+        <a href="pending.html">
+          <span class="nav-icon">⏳</span>
+          <span>Pending</span>
+        </a>
+        <a href="borrows.html">
+          <span class="nav-icon">📋</span>
+          <span>Borrows</span>
+        </a>
+        <a href="addbook.html">
+          <span class="nav-icon">＋</span>
+          <span>Add Book</span>
+        </a>
+        <a href="analytics.html">
+          <span class="nav-icon">📊</span>
+          <span>Analytics</span>
+        </a>
+        <a href="users.html" class="active">
+          <span class="nav-icon">👥</span>
+          <span>Users</span>
+        </a>
+        <a
+          href="#"
+          onclick="logout(); return false;"
+          style="color: #ef4444"
+        >
+          <span class="nav-icon">⎋</span>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="nav-label">Account</div>
+      <nav style="flex: 0; padding-bottom: 0"></nav>
+
+      <button id="toggleBtn">‹</button>
+    </aside>
+
+    <main id="main">
+      <div class="topbar">
+        <div class="topbar-search" id="userSearch" contenteditable="true">Search users by name, email, department…</div>
+
+        <button
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          title="Toggle theme"
+          aria-label="Toggle dark/light mode"
+        >
+          <div class="theme-thumb"></div>
+          <span class="theme-icon-sun">☀</span>
+          <span class="theme-icon-moon">☽</span>
+        </button>
+
+        <div class="bell-wrap" id="bellWrap">
+          <button class="bell-btn" id="bellBtn" title="Pending approvals">
+            🔔
+            <span class="bell-badge" id="bellBadge" style="display: none">0</span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <span>Pending Approvals</span>
+              <button class="notif-clear" id="notifClear">Mark all seen</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <p class="notif-empty">No pending books</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="active">
+        <!-- Page Header -->
+        <div class="welcome-banner">
+          <div class="wb-text">
+            <h2>User <em>Management</em></h2>
+            <p>View, edit, and manage all registered users in the system.</p>
+          </div>
+          <div class="wb-stats-row">
+            <div class="wb-stat">
+              <strong id="totalUsersStat">—</strong>
+              <span>Total Users</span>
+            </div>
+            <div class="wb-stat">
+              <strong id="studentsStat">—</strong>
+              <span>Students</span>
+            </div>
+            <div class="wb-stat">
+              <strong id="professorsStat">—</strong>
+              <span>Professors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="borrow-filters" style="margin-bottom: 18px;">
+          <button class="filter-btn active" data-filter="all" onclick="filterUsers('all')">All Users</button>
+          <button class="filter-btn" data-filter="student" onclick="filterUsers('student')">Students</button>
+          <button class="filter-btn" data-filter="professor" onclick="filterUsers('professor')">Professors</button>
+        </div>
+
+        <!-- Users Table -->
+        <div class="table-wrap">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Level / Spec.</th>
+                <th>Joined</th>
+                <th>Score</th>
+                <th style="text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr>
+                <td colspan="8" class="tbl-msg">Loading users…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit User Modal -->
+    <div class="modal-overlay" id="editModal">
+      <div class="modal" style="width: 480px;">
+        <div class="modal-header">
+          <h2>✏️ Edit User</h2>
+          <button class="modal-close" onclick="closeEditModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editUserId" />
+          <div class="row">
+            <label>
+              First Name
+              <input type="text" id="editFirstName" placeholder="First name" />
+            </label>
+            <label>
+              Last Name
+              <input type="text" id="editLastName" placeholder="Last name" />
+            </label>
+          </div>
+          <label>
+            Email
+            <input type="email" id="editEmail" placeholder="email@example.com" />
+          </label>
+          <div class="row">
+            <label>
+              Role
+              <select id="editRole">
+                <option value="student">Student</option>
+                <option value="professor">Professor</option>
+              </select>
+            </label>
+            <label>
+              Department
+              <input type="text" id="editDepartment" placeholder="Department" />
+            </label>
+          </div>
+          <label id="editLevelLabel">
+            Level
+            <input type="text" id="editLevel" placeholder="e.g. L3, M1" />
+          </label>
+          <label id="editSpecLabel" style="display: none;">
+            Specialization
+            <input type="text" id="editSpecialization" placeholder="Specialization" />
+          </label>
+          <label>
+            Phone
+            <input type="text" id="editPhone" placeholder="Phone number" />
+          </label>
+          <label>
+            Score
+            <input type="number" id="editScore" placeholder="0" min="0" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button class="btn-primary" onclick="saveUserEdit()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal" style="width: 400px;">
+        <div class="modal-header">
+          <h2>🗑️ Delete User</h2>
+          <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: var(--text-secondary); font-size: 13.5px; line-height: 1.6;">
+            Are you sure you want to delete <strong id="deleteUserName" style="color: var(--text-primary);"></strong>?
+            This action cannot be undone.
+          </p>
+          <input type="hidden" id="deleteUserId" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+          <button class="btn-primary" style="background: var(--danger); color: #fff;" onclick="confirmDeleteUser()">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="../js/users.js"></script>
+    <script src="../js/Shared.js"></script>
+  </body>
+</html>

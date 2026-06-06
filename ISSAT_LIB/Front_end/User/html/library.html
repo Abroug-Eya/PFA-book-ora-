@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library</title>
+    <link rel="stylesheet" href="../css/library.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <style>
+      .star-rating {
+        display: flex;
+        justify-content: center;
+        gap: 3px;
+        margin: 6px 0 4px;
+        cursor: pointer;
+      }
+      .star {
+        font-size: 1.15rem;
+        color: #5a4a3a;
+        transition: color 0.15s, transform 0.15s;
+        user-select: none;
+      }
+      .star.filled, .star.hovered { color: #e8b84b; }
+      .star:hover { transform: scale(1.25); }
+      .action-bar {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 12px auto 0;
+      }
+      .book-actions {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .book-action-btn {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding: 4px 7px;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cbb99a;
+        font-size: 0.68rem;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .book-action-btn i { font-size: 0.8rem; }
+      .book-action-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.35);
+        transform: translateY(-1px);
+      }
+      .book-action-btn.action-borrow.active-action {
+        background: rgba(72, 149, 239, 0.25);
+        border-color: #4895ef;
+        color: #a8d4ff;
+      }
+      .book-action-btn.action-readlater.active-action {
+        background: rgba(255, 190, 60, 0.22);
+        border-color: #ffbe3c;
+        color: #ffe08a;
+      }
+      .book-action-btn.action-read.active-action {
+        background: rgba(56, 200, 120, 0.22);
+        border-color: #38c878;
+        color: #8dffc3;
+      }
+      .book-action-btn.action-borrow-unavailable {
+        background: rgba(200, 60, 60, 0.15);
+        border-color: #c83c3c;
+        color: #e08080;
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+      .men_head {
+        background: linear-gradient(to right, #f5e6c8, #cbb89d) !important;
+        box-shadow: 0 4px 24px rgba(61, 31, 5, 0.7) !important;
+      }
+      .men_head .abc { color: #4e0d0d !important; }
+      .men_head .navbar a { color: #4e0d0d !important; }
+      .logo img {
+        border-color: #f5d06a !important;
+        box-shadow: 0 0 10px rgba(245, 208, 106, 0.5);
+      }
+      footer {
+        background: linear-gradient(to right, #f5e6c8, #cbb89d) !important;
+        color: #fff8e7 !important;
+        box-shadow: 0 -4px 24px rgba(61, 31, 5, 0.7) !important;
+      }
+      footer h3, footer h4, footer a { color: #4e0d0d !important; }
+      footer .social-link { color: #4e0d0d !important; }
+      footer .social-link:hover { color: #fff !important; }
+      footer .footer-bottom p { color: #fff !important; }
+      footer p { color: #34495e !important; }
+      .sr-title mark, .sr-author mark {
+        background: rgba(212,168,75,.32);
+        color: #ffe090;
+        border-radius: 2px;
+        padding: 0 1px;
+        font-style: normal;
+      }
+    </style>
+    <link href="https://fonts.cdnfonts.com/css/great-day-personal-use-2" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Fascinate+Inline&family=Story+Script&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="men_head">
+      <div class="title">
+        <a href="home.html" class="logo" id="logo"><img src="../photos/logo_issat.png" alt="logo" /></a>
+        <h1 class="abc" id="siteTitle">BOOK-ORA</h1>
+      </div>
+      <ul class="navbar">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="library.html" class="nav-active">Books</a></li>
+        <li><a href="chat.html">Chat-Ora</a></li>
+        <li><a href="community.html" class="cart-link">Community</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input type="search" placeholder="Rechercher sur bibliotheque ..." style="cursor:pointer;" readonly />
+        <div class="wave hidden"><span></span><span></span><span></span><span></span><span></span></div>
+        <span class="material-symbols-outlined mic">mic</span>
+      </div>
+      <div class="profil">
+        <div class="profile-avatar" id="profileSection"></div>
+      </div>
+      <img src="../photos/menu-btn.png" alt="menu hamburger" class="menu-hamburger" />
+    </header>
+
+    <section class="library-section">
+      <div class="dic">
+        <div class="title-line">
+          <h1 class="title2">Welcome to your literary home</h1>
+          <span>📖</span>
+        </div>
+        <p class="abc1">We hope you discover exactly what you seek...</p>
+      </div>
+
+      <div class="action-bar">
+        <button class="open-form-btn" id="openFormBtn" title="Add New Book"><i class="bx bx-book-add"></i><span>Add Book</span></button>
+        <button class="open-delete-btn" id="openDeleteBtn" title="Delete a Book"><i class="bx bx-trash"></i><span>Delete Book</span></button>
+      </div>
+
+      <!-- Add Book Modal -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h2><i class="bx bx-book-add"></i> Add New Book</h2>
+            <button class="modal-close" id="modalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="cover-upload-area" id="coverUploadArea">
+              <div class="cover-preview" id="coverPreview"><i class="bx bx-image-add"></i><span>Click or drag to upload cover image</span></div>
+              <img class="cover-img-preview" id="coverImgPreview" src="" alt="Cover Preview" style="display: none" />
+              <input type="file" id="bookCover" accept="image/*" style="display: none" />
+              <button class="remove-cover-btn" id="removeCover" style="display: none"><i class="bx bx-x"></i> Remove</button>
+            </div>
+            <div class="input-group"><label>Title</label><input type="text" id="bookTitle" placeholder="Enter book title" /></div>
+            <div class="input-group"><label>Author</label><input type="text" id="bookAuthor" placeholder="Enter author name" /></div>
+            <div class="input-group">
+              <label>Category</label>
+              <select id="bookCategory">
+                <option value="">-- Select Category --</option>
+                <option>Fantasy</option><option>Science Fiction</option><option>Mystery</option><option>Romance</option>
+                <option>Horror</option><option>Adventure</option><option>Historical Fiction</option><option>Biography</option>
+                <option>Personal Development</option><option>Philosophy</option><option>Psychology</option><option>Religion</option>
+                <option>Politics</option><option>Business &amp; Economics</option><option>Programming</option>
+                <option>Computer Science</option><option>Mathematics</option><option>Suspense</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Description</label>
+              <textarea id="bookDescription" placeholder="Enter a brief description of the book..." rows="3" style="resize: vertical; min-height: 60px;"></textarea>
+            </div>
+            <div class="input-row">
+              <div class="input-group"><label>Year</label><input type="number" id="bookYear" placeholder="2024" min="1000" max="2099" /></div>
+              <div class="input-group"><label>Pages</label><input type="number" id="bookPages" placeholder="320" min="1" /></div>
+              <div class="input-group"><label>PDF File</label><input type="file" id="bookPdf" accept="application/pdf" /></div>
+            </div>
+            <div id="formMsg"></div>
+            <button class="submit-btn" id="submitBook"><i class="bx bx-check"></i> Add Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete Book Modal -->
+      <div class="modal-overlay" id="deleteModalOverlay">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h2><i class="bx bx-trash"></i> Delete a Book</h2>
+            <button class="modal-close" id="deleteModalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p style="color: #d9a09b; font-size: 0.9rem; text-align: center; margin-bottom: 6px;">Only books added via "Add Book" can be deleted.</p>
+            <div id="deleteBookList" style="display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto;"></div>
+            <div id="deleteMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="categories">
+        <div class="types" id="fantasy" data-category="Fantasy"><a href="#fantasy"><div class="cat-inner"><img src="../photos/categories/fantasy.jpg" alt="Fantasy" /></div></a><h6>Fantasy</h6></div>
+        <div class="types" id="science" data-category="Science Fiction"><a href="#science"><div class="cat-inner"><img src="../photos/categories/science.jpg" alt="Science Fiction" /></div></a><h6>Science Fiction</h6></div>
+        <div class="types" id="mystery" data-category="Mystery"><a href="#mystery"><div class="cat-inner"><img src="../photos/categories/mystery.jpg" alt="Mystery" /></div></a><h6>Mystery</h6></div>
+        <div class="types" id="suspense" data-category="Suspense"><a href="#suspense"><div class="cat-inner"><img src="../photos/categories/suspense.jpg" alt="Suspense" /></div></a><h6>Suspense</h6></div>
+        <div class="types" id="romance" data-category="Romance"><a href="#romance"><div class="cat-inner"><img src="../photos/categories/romance.jpg" alt="Romance" /></div></a><h6>Romance</h6></div>
+        <div class="types" id="horror" data-category="Horror"><a href="#horror"><div class="cat-inner"><img src="../photos/categories/horror.jpg" alt="Horror" /></div></a><h6>Horror</h6></div>
+        <div class="types" id="adventure" data-category="Adventure"><a href="#adventure"><div class="cat-inner"><img src="../photos/categories/adventure.jpg" alt="Adventure" /></div></a><h6>Adventure</h6></div>
+        <div class="types" id="historical" data-category="Historical Fiction"><a href="#historical"><div class="cat-inner"><img src="../photos/categories/historical.jpg" alt="Historical Fiction" /></div></a><h6>Historical Fiction</h6></div>
+        <div class="types" id="biography" data-category="Biography"><a href="#biography"><div class="cat-inner"><img src="../photos/categories/biography.jpg" alt="Biography" /></div></a><h6>Biography</h6></div>
+        <div class="types" id="personal-development" data-category="Personal Development"><a href="#personal-development"><div class="cat-inner"><img src="../photos/categories/personal_dev.jpg" alt="Personal Development" /></div></a><h6>Personal Development</h6></div>
+        <div class="types" id="philosophy" data-category="Philosophy"><a href="#philosophy"><div class="cat-inner"><img src="../photos/categories/philo.jpg" alt="Philosophy" /></div></a><h6>Philosophy</h6></div>
+        <div class="types" id="psychology" data-category="Psychology"><a href="#psychology"><div class="cat-inner"><img src="../photos/categories/psycology.jpg" alt="Psychology" /></div></a><h6>Psychology</h6></div>
+        <div class="types" id="religion" data-category="Religion"><a href="#religion"><div class="cat-inner"><img src="../photos/categories/religion.jpg" alt="Religion" /></div></a><h6>Religion</h6></div>
+        <div class="types" id="politics" data-category="Politics"><a href="#politics"><div class="cat-inner"><img src="../photos/categories/politics.jpg" alt="Politics" /></div></a><h6>Politics</h6></div>
+        <div class="types" id="business-economics" data-category="Business & Economics"><a href="#business-economics"><div class="cat-inner"><img src="../photos/categories/economic.png" alt="Business & Economics" /></div></a><h6>Business & Economics</h6></div>
+        <div class="types" id="programming" data-category="Programming"><a href="#programming"><div class="cat-inner"><img src="../photos/categories/programming.jpg" alt="Programming" /></div></a><h6>Programming</h6></div>
+        <div class="types" id="poetry" data-category="Computer Science"><a href="#poetry"><div class="cat-inner"><img src="../photos/categories/poetry.jpg" alt="Poetry" /></div></a><h6>Computer Science</h6></div>
+        <div class="types" id="young" data-category="Mathematics"><a href="#young"><div class="cat-inner"><img src="../photos/categories/adult.jpg" alt="Young Adult" /></div></a><h6>Mathematics</h6></div>
+      </div>
+
+      <div class="reset-hint" id="resetHint">
+        <button class="res-btn" id="resetButton">📚 click here to show all categories</button>
+      </div>
+      <div class="scroll-top" id="scrollTop">&#8679;</div>
+
+      <!-- Fantasy Section -->
+      <h1 class="title2 category-title" data-category="Fantasy">Fantasy</h1>
+      <div class="products-grid" data-category="Fantasy">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=harry%20potter'"><img src="../photos/fantasy/Harry_Poter.jpg" alt="Harry Potter" /><div class="pro"><h5>J.K. Rowling</h5><h4 class="book-title">Harry Potter</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20lord%20of%20the%20rings'"><img src="https://i.pinimg.com/1200x/e5/a2/1d/e5a21dcaffde62a754a3857f23ae56ee.jpg" alt="Book Cover" /><div class="pro"><h5>J.R.R. Tolkien</h5><h4 class="book-title">The Lord of the Rings</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=pride%20%26%20prejedice'"><img src="../photos/fantasy/Pride_et_Prejedice.png" alt="Pride et Prejedice" /><div class="pro"><h5>Jane Austen</h5><h4 class="book-title">Pride & Prejedice</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20world%20of%20ice%20%26%20fire'"><img src="../photos/fantasy/ice_fire.png" alt="Book Cover" /><div class="pro"><h5>George R. R. Martin</h5><h4 class="book-title">The World of Ice & Fire</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=game%20of%20thrones'"><img src="../photos/fantasy/got.png" alt="Book Cover" /><div class="pro"><h5>George R.R. Martin</h5><h4 class="book-title">Game of Thrones</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20hunger%20games'"><img src="../photos/fantasy/hg.jpg" alt="Book Cover" /><div class="pro"><h5>Suzanne Collins</h5><h4 class="book-title">The Hunger Games</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20witcher'"><img src="../photos/fantasy/the_witcher.png" alt="Book Cover" /><div class="pro"><h5>Andrzej Sapkowski</h5><h4 class="book-title">The Witcher</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=le%20chat%20bott%C3%A9'"><img src="../photos/fantasy/chat_botte.jpg" alt="Book Cover" /><div class="pro"><h5>Charles Perrault</h5><h4 class="book-title">Le Chat botté</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%A3%D8%B1%D8%B6%20%D8%B2%D9%8A%D9%83%D9%88%D9%84%D8%A7'"><img src="../photos/fantasy/zicola-Photoroom.png" alt="أرض زيكولا" /><div class="pro"><h5>عمرو عبد الحميد</h5><h4 class="book-title">أرض زيكولا</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%A3%D9%85%D8%A7%D8%B1%D9%8A%D8%AA%D8%A7'"><img src="../photos/fantasy/amarita.png" alt="أماريتا" /><div class="pro"><h5>عمرو عبد الحميد</h5><h4 class="book-title">أماريتا</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D8%B1%D8%A7%D9%86'"><img src="../photos/fantasy/tamim.jpg" alt="مدينة الجدران" /><div class="pro"><h5>تميم البرغوثي</h5><h4 class="book-title">مدينة الجدران</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%B3%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D9%83%D9%88'"><img src="../photos/fantasy/coucou.jpg" alt="ساعة الكوكو" /><div class="pro"><h5>ميخائيل نعيمة</h5><h4 class="book-title">ساعة الكوكو</h4></div></div>
+      </div>
+
+      <!-- Science Fiction Section -->
+      <h1 class="title2 category-title" data-category="Science Fiction">Science Fiction</h1>
+      <div class="products-grid" data-category="Science Fiction">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=dune'"><img src="../photos/science fiction/dune.jpg" alt="Dune" /><div class="pro"><h5>Frank Herbert</h5><h4 class="book-title">Dune</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=foundation'"><img src="../photos/science fiction/foundation.webp" alt="Book Cover" /><div class="pro"><h5>Isaac Asimov</h5><h4 class="book-title">Foundation</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%A7%D9%84%D8%A7%D9%86%D8%B3%D8%A7%D9%86%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A'"><img src="../photos/science fiction/humanNum.jpg" alt="الانسان الرقمي" /><div class="pro"><h5>دانيال كوهين</h5><h4 class="book-title">الانسان الرقمي</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%A7%D9%84%D8%AA%D9%8A%D9%87'"><img src="../photos/science fiction/lost.jpg" alt="Book Cover" /><div class="pro"><h5>حسونة المصباحي</h5><h4 class="book-title">التيه</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=neuromancer'"><img src="../photos/science fiction/neuromancer.jpg" alt="Book Cover" /><div class="pro"><h5>William GIBSON</h5><h4 class="book-title">NEUROMANCER</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A6%D9%8A%D9%8A%D9%86'"><img src="../photos/science fiction/astro.jpg" alt="Book Cover" /><div class="pro"><h5>دمحمود الصديقي</h5><h4 class="book-title">رحلة البحث عن الفضائيين</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20world%20of%20science%20fiction'"><img src="../photos/science fiction/scienceFic.jpg" alt="Book Cover" /><div class="pro"><h5>Souvik Chakraborty</h5><h4 class="book-title">The World Of Science Fiction</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20science%20of%20interstellar'"><img src="../photos/science fiction/intersteller.jpg" alt="Book Cover" /><div class="pro"><h5>Christopher Nolan</h5><h4 class="book-title">The Science Of Interstellar</h4></div></div>
+      </div>
+
+      <!-- Mystery Section -->
+      <h1 class="title2 category-title" data-category="Mystery">Mystery</h1>
+      <div class="products-grid" data-category="Mystery">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D8%A7%D9%84%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%20%D9%88%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA'"><img src="../photos/mistery/cyber.jpg" alt="الامن السيبراني و حماية امن المعلومات" /><div class="pro"><h5>Unknown</h5><h4 class="book-title">الامن السيبراني و حماية امن المعلومات</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20art%20of%20hacking'"><img src="../photos/mistery/artOfHack.jpg" alt="Book Cover" /><div class="pro"><h5>Jon Erikson</h5><h4 class="book-title">The Art Of Hacking</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20penetration%20tester%27s%20guide'"><img src="../photos/mistery/penetrationHack.jpg" alt="The Penetration Tester's Guide" /><div class="pro"><h5>Georgia Weidman</h5><h4 class="book-title">The Penetration Tester's Guide</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=hacker%27s%20handbook'"><img src="../photos/mistery/hackerHandBook.jpg" alt="Book Cover" /><div class="pro"><h5>Erick Garcia</h5><h4 class="book-title">Hacker's Handbook</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=penetration%20testing'"><img src="../photos/mistery/handOnHack.jpg" alt="Book Cover" /><div class="pro"><h5>Georgia Wiedman</h5><h4 class="book-title">Penetration Testing</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=ethical%20hacker'"><img src="../photos/mistery/ethicalHacker.jpg" alt="Book Cover" /><div class="pro"><h5>Gray Rivlin</h5><h4 class="book-title">Ethical Hacker</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A'"><img src="../photos/mistery/cyberSec.jpg" alt="Book Cover" /><div class="pro"><h5>د.امين عساف</h5><h4 class="book-title">كتاب الامن السيبراني</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=%D9%85%D9%82%D8%AF%D9%85%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A'"><img src="../photos/mistery/intro.webp" alt="Book Cover" /><div class="pro"><h5>محي الدين شوقي</h5><h4 class="book-title">مقدمة في الامن السيبراني</h4></div></div>
+      </div>
+
+      <!-- Suspense Section -->
+      <h1 class="title2 category-title" data-category="Suspense">Suspence</h1>
+      <div class="products-grid" data-category="Suspense">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=gone%20girl'"><img src="https://i.pinimg.com/1200x/1e/08/6b/1e086b92ba8c65a712ab3fa9ee1b52fc.jpg" alt="gone girl" /><div class="pro"><h5>Gillian Flynn</h5><h4 class="book-title">Gone Girl</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20girl%20on%20the%20train'"><img src="https://covers.openlibrary.org/b/id/8234369-L.jpg" alt="The Girl on the Train" /><div class="pro"><h5>Paula Hawkins</h5><h4 class="book-title">The Girl on the Train</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20da%20vinci%20code'"><img src="https://covers.openlibrary.org/b/id/8228507-L.jpg" alt="The Da Vinci Code" /><div class="pro"><h5>Dan Brown</h5><h4 class="book-title">The Da Vinci Code</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=big%20little%20lies'"><img src="https://covers.openlibrary.org/b/id/8739161-L.jpg" alt="Big Little Lies" /><div class="pro"><h5>Liane Moriarty</h5><h4 class="book-title">Big Little Lies</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=behind%20closed%20doors'"><img src="https://covers.openlibrary.org/b/id/8739214-L.jpg" alt="Behind Closed Doors" /><div class="pro"><h5>B.A. Paris</h5><h4 class="book-title">Behind Closed Doors</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20silent%20patient'"><img src="https://covers.openlibrary.org/b/id/12818862-L.jpg" alt="The Silent Patient" /><div class="pro"><h5>Alex Michaelides</h5><h4 class="book-title">The Silent Patient</h4></div></div>
+      </div>
+
+      <!-- Romance Section -->
+      <h1 class="title2 category-title" data-category="Romance">Romance</h1>
+      <div class="products-grid" data-category="Romance">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20notebook'"><img src="https://i.pinimg.com/736x/a0/2f/26/a02f2674426d0953c7e2d0a21c4116fb.jpg" alt="The Notebook" /><div class="pro"><h5>Nicholas Sparks</h5><h4 class="book-title">The Notebook</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=me%20before%20you'"><img src="https://i.pinimg.com/736x/26/db/49/26db4991427c3b69b22fc274a4af2073.jpg" alt="Me Before You" /><div class="pro"><h5>Jojo Moyes</h5><h4 class="book-title">Me Before You</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20fault%20in%20our%20stars'"><img src="https://i.pinimg.com/1200x/57/68/99/576899786d810ec193be1b887a183797.jpg" alt="The Fault in Our Stars" /><div class="pro"><h5>John Green</h5><h4 class="book-title">The Fault in Our Stars</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=pride%20and%20prejudice'"><img src="https://i.pinimg.com/736x/5a/6e/d7/5a6ed77c35907de3be5f2a48e28dc492.jpg" alt="Pride and Prejudice" /><div class="pro"><h5>Jane Austen</h5><h4 class="book-title">Pride and Prejudice</h4></div></div>
+      </div>
+
+      <!-- Horror Section -->
+      <h1 class="title2 category-title" data-category="Horror">Horror</h1>
+      <div class="products-grid" data-category="Horror">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=it'"><img src="https://i.pinimg.com/736x/a4/8e/56/a48e561479de43861065459d79b22c8c.jpg" alt="It" /><div class="pro"><h5>Stephen King</h5><h4 class="book-title">It</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20shining'"><img src="https://i.pinimg.com/1200x/f7/5f/27/f75f27ae0187affe7b4b119a30914547.jpg" alt="The Shining" /><div class="pro"><h5>Stephen King</h5><h4 class="book-title">The Shining</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=dracula'"><img src="https://i.pinimg.com/1200x/e6/a7/6e/e6a76ea52825698d10942920bd5646a9.jpg" alt="Dracula" /><div class="pro"><h5>Bram Stoker</h5><h4 class="book-title">Dracula</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=anabelle'"><img src="https://i.pinimg.com/736x/34/c1/fe/34c1fe8b5d23d3774b319ec39b5bcf7e.jpg" alt="Frankenstein" /><div class="pro"><h5>John R. Leonetti</h5><h4 class="book-title">Anabelle</h4></div></div>
+      </div>
+
+      <!-- Adventure Section -->
+      <h1 class="title2 category-title" data-category="Adventure">Adventure</h1>
+      <div class="products-grid" data-category="Adventure">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20alchemist'"><img src="https://covers.openlibrary.org/b/isbn/9780061227332-L.jpg" alt="The Alchemist" /><div class="pro"><h5>Paulo Coelho</h5><h4 class="book-title">The Alchemist</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=treasure%20island'"><img src="https://covers.openlibrary.org/b/isbn/9780142407806-L.jpg" alt="Treasure Island" /><div class="pro"><h5>Robert Louis Stevenson</h5><h4 class="book-title">Treasure Island</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=around%20the%20world%20in%2080%20days'"><img src="https://covers.openlibrary.org/b/isbn/9780140449068-L.jpg" alt="Around the World in 80 Days" /><div class="pro"><h5>Jules Verne</h5><h4 class="book-title">Around the World in 80 Days</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=into%20the%20wild'"><img src="https://i.pinimg.com/1200x/92/b6/98/92b69801f4e03d75925f3ce79eb0e2e5.jpg" alt="Into the Wild" /><div class="pro"><h5>Jon Krakauer</h5><h4 class="book-title">Into the Wild</h4></div></div>
+      </div>
+
+      <!-- Historical Fiction Section -->
+      <h1 class="title2 category-title" data-category="Historical Fiction">Historical Fiction</h1>
+      <div class="products-grid" data-category="Historical Fiction">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20pillars%20of%20the%20earth'"><img src="https://covers.openlibrary.org/b/isbn/9780451205964-L.jpg" alt="The Pillars of the Earth" /><div class="pro"><h5>Ken Follett</h5><h4 class="book-title">The Pillars of the Earth</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=all%20the%20light%20we%20cannot%20see'"><img src="https://covers.openlibrary.org/b/isbn/9781476746586-L.jpg" alt="All the Light We Cannot See" /><div class="pro"><h5>Anthony Doerr</h5><h4 class="book-title">All the Light We Cannot See</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20book%20thief'"><img src="https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg" alt="The Book Thief" /><div class="pro"><h5>Markus Zusak</h5><h4 class="book-title">The Book Thief</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=memoirs%20of%20a%20geisha'"><img src="https://covers.openlibrary.org/b/isbn/9780307277671-L.jpg" alt="Memoirs of a Geisha" /><div class="pro"><h5>Arthur Golden</h5><h4 class="book-title">Memoirs of a Geisha</h4></div></div>
+      </div>
+
+      <!-- Biography Section -->
+      <h1 class="title2 category-title" data-category="Biography">Biography</h1>
+      <div class="products-grid" data-category="Biography">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=steve%20jobs'"><img src="https://covers.openlibrary.org/b/isbn/9781451648539-L.jpg" alt="Steve Jobs" /><div class="pro"><h5>Walter Isaacson</h5><h4 class="book-title">Steve Jobs</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=long%20walk%20to%20freedom'"><img src="https://covers.openlibrary.org/b/isbn/9780316017923-L.jpg" alt="Long Walk to Freedom" /><div class="pro"><h5>Nelson Mandela</h5><h4 class="book-title">Long Walk to Freedom</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20diary%20of%20a%20young%20girl'"><img src="https://covers.openlibrary.org/b/isbn/9780553296983-L.jpg" alt="The Diary of a Young Girl" /><div class="pro"><h5>Anne Frank</h5><h4 class="book-title">The Diary of a Young Girl</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=leonardo%20da%20vinci'"><img src="https://i.pinimg.com/736x/dd/2e/f6/dd2ef68efff7eab10566f783817b322a.jpg" alt="Leonardo da Vinci" /><div class="pro"><h5>Walter Isaacson</h5><h4 class="book-title">Leonardo da Vinci</h4></div></div>
+      </div>
+
+      <!-- Personal Development Section -->
+      <h1 class="title2 category-title" data-category="Personal Development">Personal Development</h1>
+      <div class="products-grid" data-category="Personal Development">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=atomic%20habits'"><img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Atomic Habits" /><div class="pro"><h5>James Clear</h5><h4 class="book-title">Atomic Habits</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%207%20habits%20of%20highly%20effective%20people'"><img src="https://covers.openlibrary.org/b/isbn/9780743269513-L.jpg" alt="The 7 Habits of Highly Effective People" /><div class="pro"><h5>Stephen R. Covey</h5><h4 class="book-title">The 7 Habits of Highly Effective People</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20power%20of%20now'"><img src="https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" alt="The Power of Now" /><div class="pro"><h5>Eckhart Tolle</h5><h4 class="book-title">The Power of Now</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=how%20to%20win%20friends%20%26amp%3B%20influence%20people'"><img src="https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg" alt="How to Win Friends and Influence People" /><div class="pro"><h5>Dale Carnegie</h5><h4 class="book-title">How to Win Friends &amp; Influence People</h4></div></div>
+      </div>
+
+      <!-- Philosophy Section -->
+      <h1 class="title2 category-title" data-category="Philosophy">Philosophy</h1>
+      <div class="products-grid" data-category="Philosophy">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=meditations'"><img src="https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg" alt="Meditations" /><div class="pro"><h5>Marcus Aurelius</h5><h4 class="book-title">Meditations</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=thus%20spoke%20zarathustra'"><img src="https://covers.openlibrary.org/b/isbn/9780140441185-L.jpg" alt="Thus Spoke Zarathustra" /><div class="pro"><h5>Friedrich Nietzsche</h5><h4 class="book-title">Thus Spoke Zarathustra</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20brothers%20karamazov'"><img src="https://i.pinimg.com/1200x/82/bf/58/82bf58b43d0e2fd12863895005ea2d83.jpg" alt="The Brothers Karamazov" /><div class="pro"><h5>Fyodor Dostoevsky</h5><h4 class="book-title">The Brothers Karamazov</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20republic'"><img src="https://covers.openlibrary.org/b/isbn/9780140442571-L.jpg" alt="The Republic" /><div class="pro"><h5>Plato</h5><h4 class="book-title">The Republic</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=crime%20and%20punishment'"><img src="https://covers.openlibrary.org/b/isbn/9780679724704-L.jpg" alt="Crime and Punishment" /><div class="pro"><h5>Fyodor Dostoevsky</h5><h4 class="book-title">Crime and Punishment</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=beyond%20good%20and%20evil'"><img src="https://i.pinimg.com/1200x/d0/1c/76/d01c7672eb1853d737e74978e6532b66.jpg" alt="Beyond Good and Evil" /><div class="pro"><h5>Friedrich Nietzsche</h5><h4 class="book-title">Beyond Good and Evil</h4></div></div>
+      </div>
+
+      <!-- Psychology Section -->
+      <h1 class="title2 category-title" data-category="Psychology">Psychology</h1>
+      <div class="products-grid" data-category="Psychology">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=thinking%2C%20fast%20and%20slow'"><img src="https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg" alt="Thinking Fast and Slow" /><div class="pro"><h5>Daniel Kahneman</h5><h4 class="book-title">Thinking, Fast and Slow</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=man%27s%20search%20for%20meaning'"><img src="https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg" alt="Man's Search for Meaning" /><div class="pro"><h5>Viktor E. Frankl</h5><h4 class="book-title">Man's Search for Meaning</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=influence'"><img src="https://covers.openlibrary.org/b/isbn/9780061339202-L.jpg" alt="Influence" /><div class="pro"><h5>Robert B. Cialdini</h5><h4 class="book-title">Influence</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20body%20keeps%20the%20score'"><img src="https://covers.openlibrary.org/b/isbn/9780385333481-L.jpg" alt="The Body Keeps the Score" /><div class="pro"><h5>Bessel van der Kolk</h5><h4 class="book-title">The Body Keeps the Score</h4></div></div>
+      </div>
+
+      <!-- Religion Section -->
+      <h1 class="title2 category-title" data-category="Religion">Religion</h1>
+      <div class="products-grid" data-category="Religion">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20quran'"><img src="https://i.pinimg.com/736x/1e/97/24/1e97248265fd6ccbc344f4b42d976b9d.jpg" alt="The Quran" /><div class="pro"><h5>Sacred Text</h5><h4 class="book-title">The Quran</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=sahih%20al-bukhari'"><img src="https://i.pinimg.com/736x/95/c9/4f/95c94f4d886d95266da1e2d3fe0034e6.jpg" alt="Mere Christianity" /><div class="pro"><h5>Al-Bukhari</h5><h4 class="book-title">Sahih Al-Bukhari</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=sahih%20al%20muslim'"><img src="https://i.pinimg.com/1200x/27/8d/b5/278db5e04b94f94a3db4be8d18060e7f.jpg" alt="The Purpose Driven Life" /><div class="pro"><h5>Muslim</h5><h4 class="book-title">Sahih al Muslim</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=jami%20al%20tirmidhi'"><img src="https://i.pinimg.com/736x/e5/51/ab/e551aba1985216184679b113a5b37fb9.jpg" alt="The Tao Te Ching" /><div class="pro"><h5>Imam hafiz</h5><h4 class="book-title">Jami al Tirmidhi</h4></div></div>
+      </div>
+
+      <!-- Politics Section -->
+      <h1 class="title2 category-title" data-category="Politics">Politics</h1>
+      <div class="products-grid" data-category="Politics">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=1984'"><img src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg" alt="1984" /><div class="pro"><h5>George Orwell</h5><h4 class="book-title">1984</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=animal%20farm'"><img src="https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg" alt="Animal Farm" /><div class="pro"><h5>George Orwell</h5><h4 class="book-title">Animal Farm</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20prince'"><img src="https://covers.openlibrary.org/b/isbn/9780140449150-L.jpg" alt="The Prince" /><div class="pro"><h5>Niccolò Machiavelli</h5><h4 class="book-title">The Prince</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20art%20of%20war'"><img src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg" alt="The Art of War" /><div class="pro"><h5>Sun Tzu</h5><h4 class="book-title">The Art of War</h4></div></div>
+      </div>
+
+      <!-- Business & Economics Section -->
+      <h1 class="title2 category-title" data-category="Business &amp; Economics">Business &amp; Economics</h1>
+      <div class="products-grid" data-category="Business &amp; Economics">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=rich%20dad%20poor%20dad'"><img src="https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" alt="Rich Dad Poor Dad" /><div class="pro"><h5>Robert T. Kiyosaki</h5><h4 class="book-title">Rich Dad Poor Dad</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=zero%20to%20one'"><img src="https://covers.openlibrary.org/b/isbn/9780804139021-L.jpg" alt="Zero to One" /><div class="pro"><h5>Peter Thiel</h5><h4 class="book-title">Zero to One</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20lean%20startup'"><img src="https://covers.openlibrary.org/b/isbn/9780307887894-L.jpg" alt="The Lean Startup" /><div class="pro"><h5>Eric Ries</h5><h4 class="book-title">The Lean Startup</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=good%20to%20great'"><img src="https://covers.openlibrary.org/b/isbn/9780060833459-L.jpg" alt="Good to Great" /><div class="pro"><h5>Jim Collins</h5><h4 class="book-title">Good to Great</h4></div></div>
+      </div>
+
+      <!-- Programming Section -->
+      <h1 class="title2 category-title" data-category="Programming">Programming</h1>
+      <div class="products-grid" data-category="Programming">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=clean%20code'"><img src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg" alt="Clean Code" /><div class="pro"><h5>Robert C. Martin</h5><h4 class="book-title">Clean Code</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20pragmatic%20programmer'"><img src="https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg" alt="The Pragmatic Programmer" /><div class="pro"><h5>Andrew Hunt &amp; David Thomas</h5><h4 class="book-title">The Pragmatic Programmer</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=javascript%3A%20the%20good%20parts'"><img src="https://covers.openlibrary.org/b/isbn/9780596517748-L.jpg" alt="JavaScript: The Good Parts" /><div class="pro"><h5>Douglas Crockford</h5><h4 class="book-title">JavaScript: The Good Parts</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=design%20patterns'"><img src="https://covers.openlibrary.org/b/isbn/9780201633610-L.jpg" alt="Design Patterns" /><div class="pro"><h5>Gang of Four</h5><h4 class="book-title">Design Patterns</h4></div></div>
+      </div>
+
+      <!-- Computer Science Section -->
+      <h1 class="title2 category-title" data-category="Computer Science">Computer Science</h1>
+      <div class="products-grid" data-category="Computer Science">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=introduction%20to%20algorithms'"><img src="https://covers.openlibrary.org/b/isbn/9780262033848-L.jpg" alt="Introduction to Algorithms" /><div class="pro"><h5>Cormen, Leiserson, Rivest</h5><h4 class="book-title">Introduction to Algorithms</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20art%20of%20computer%20programming'"><img src="https://covers.openlibrary.org/b/isbn/9780201896831-L.jpg" alt="The Art of Computer Programming" /><div class="pro"><h5>Donald E. Knuth</h5><h4 class="book-title">The Art of Computer Programming</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=sicp'"><img src="https://covers.openlibrary.org/b/isbn/9780262510875-L.jpg" alt="Structure and Interpretation of Computer Programs" /><div class="pro"><h5>Abelson &amp; Sussman</h5><h4 class="book-title">SICP</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=computer%20networks'"><img src="https://i.pinimg.com/736x/f9/2c/3f/f92c3ffa72eb91a8733959f9e2313eaf.jpg" alt="Computer Networks" /><div class="pro"><h5>Andrew S. Tanenbaum</h5><h4 class="book-title">Computer Networks</h4></div></div>
+      </div>
+
+      <!-- Mathematics Section -->
+      <h1 class="title2 category-title" data-category="Mathematics">Mathematics</h1>
+      <div class="products-grid" data-category="Mathematics">
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=fermat%27s%20last%20theorem'"><img src="https://covers.openlibrary.org/b/isbn/9781857025217-L.jpg" alt="Fermat's Last Theorem" /><div class="pro"><h5>Simon Singh</h5><h4 class="book-title">Fermat's Last Theorem</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20man%20who%20loved%20only%20numbers'"><img src="https://i.pinimg.com/736x/71/c9/4c/71c94ca5135fceb4308808acb521858e.jpg" alt="The Man Who Loved Only Numbers" /><div class="pro"><h5>Paul Hoffman</h5><h4 class="book-title">The Man Who Loved Only Numbers</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=a%20mathematician%27s%20apology'"><img src="https://covers.openlibrary.org/b/isbn/9780521427067-L.jpg" alt="A Mathematician's Apology" /><div class="pro"><h5>G.H. Hardy</h5><h4 class="book-title">A Mathematician's Apology</h4></div></div>
+        <div class="pro-container" style="cursor: pointer" onclick="location.href = 'produit.html?title=the%20man%20who%20knew%20infinity'"><img src="https://covers.openlibrary.org/b/isbn/9780385472401-L.jpg" alt="The Man Who Knew Infinity" /><div class="pro"><h5>Robert Kanigel</h5><h4 class="book-title">The Man Who Knew Infinity</h4></div></div>
+      </div>
+
+      <!-- No Results Message -->
+      <div class="no-results" id="noResults">
+        <i class="fas fa-book-open"></i>
+        <p>No books found in this category</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <h3 id="abc3">✨ BOOK-ORA ✨</h3>
+        <p>We Offer This Work To ISSAT Community</p>
+        <a href="https://maps.app.goo.gl/SiKcX4Z9uEmpLJpW8"><img src="../photos/logo_issat.png" class="footer-img" /></a>
+        <h4>Contact Us</h4>
+        <p class="footer-subtitle">Follow us on social media</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=100057318975490&locale=fr_FR" target="_blank" class="social-link"><i class="bx bxl-facebook"></i><span>Facebook</span></a>
+          <a href="https://issatkas.rnu.tn/" class="social-link"><i class="bx bxl-google"></i><span>Google</span></a>
+          <a href="#" class="social-link"><i class="bx bx-mail-send"></i><span>Email</span></a>
+          <a href="https://www.google.com/maps?ll=35.166564,8.778587&z=17&t=m&hl=fr-FR&gl=US&mapclient=embed&cid=12648638112638243625" class="social-link"><i class="bx bx-map-pin"></i><span>Adresse</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Book-Ora/Tel:777418256 Fax:7741825 Email:issatkas@issatkas.rnu.tn .All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const menuHamburger = document.querySelector(".menu-hamburger");
+      const navLinks = document.querySelector(".navbar");
+      menuHamburger.addEventListener("click", () => { navLinks.classList.toggle("mobile-menu"); });
+    </script>
+    <script src="../js/Utils.js"></script>
+    <script src="../js/home.js"></script>
+    <script src="../js/BookInteraction.js"></script>
+    <script src="../js/books.js"></script>
+    <script src="../js/addBook.js"></script>
+    <script src="../js/Category.js"></script>
+    <script src="../js/Init.js"></script>
+    <script src="../js/search.js"></script>
+    <script>
+      const mic = document.querySelector(".material-symbols-outlined.mic");
+      const wave = document.querySelector(".wave");
+      let active = false;
+      if (mic && wave) {
+        mic.addEventListener("click", () => {
+          active = !active;
+          if (active) { wave.classList.remove("hidden"); mic.style.color = "#ffcc70"; }
+          else { wave.classList.add("hidden"); mic.style.color = "#f5e6c8"; }
+        });
+      }
+    </script>
+  </body>
+</html>

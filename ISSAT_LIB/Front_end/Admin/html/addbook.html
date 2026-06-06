@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Add Book</title>
+    <link rel="stylesheet" href="../css/home.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <aside id="aside">
+      <div class="profile">
+        <span class="avatar">A</span>
+        <div>
+          <h3>Admin Name</h3>
+          <small>Administrator</small>
+        </div>
+      </div>
+      <div class="nav-label">Menu</div>
+      <nav>
+        <a href="home.html"><span class="nav-icon">⌂</span><span>Home</span></a>
+        <a href="books.html"
+          ><span class="nav-icon">⊟</span><span>Books</span></a
+        >
+        <a href="pending.html"
+          ><span class="nav-icon">⏳</span><span>Pending</span></a
+        >
+        <a href="borrows.html"
+          ><span class="nav-icon">📋</span><span>Borrows</span></a
+        >
+        <a href="addbook.html" class="active"
+          ><span class="nav-icon">＋</span><span>Add Book</span></a
+        >
+        <a href="analytics.html"
+          ><span class="nav-icon">📊</span><span>Analytics</span></a
+        >
+        <a
+          href="#"
+          onclick="
+            logout();
+            return false;
+          "
+          style="color: #ef4444"
+          ><span class="nav-icon">⎋</span><span>Logout</span></a
+        >
+      </nav>
+      <div class="nav-label">Account</div>
+      <nav style="flex: 0; padding-bottom: 0"></nav>
+      <button id="toggleBtn">‹</button>
+    </aside>
+
+    <main id="main">
+      <div class="topbar">
+        <div class="topbar-search">Search books, authors…</div>
+
+        <!-- Theme toggle -->
+        <button
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          title="Toggle theme"
+          aria-label="Toggle dark/light mode"
+        >
+          <div class="theme-thumb"></div>
+          <span class="theme-icon-sun">☀</span>
+          <span class="theme-icon-moon">☽</span>
+        </button>
+
+        <!-- Bell -->
+        <div class="bell-wrap" id="bellWrap">
+          <button class="bell-btn" id="bellBtn" title="Pending approvals">
+            🔔
+            <span class="bell-badge" id="bellBadge" style="display: none"
+              >0</span
+            >
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <span>Pending Approvals</span>
+              <button class="notif-clear" id="notifClear">Mark all seen</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <p class="notif-empty">No pending books</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="active">
+        <h1>Add Book <small>Added directly as approved</small></h1>
+        <div class="form">
+          <label
+            >Book Title
+            <input type="text" id="title" placeholder="Enter book title" />
+          </label>
+          <div class="row">
+            <label
+              >Author
+              <input type="text" id="author" placeholder="Author name" />
+            </label>
+            <label
+              >Category
+              <select id="category">
+                <option value="">Select category</option>
+                <option>Fantasy</option>
+                <option>Science Fiction</option>
+                <option>Mystery</option>
+                <option>Romance</option>
+                <option>Horror</option>
+                <option>Adventure</option>
+                <option>Historical Fiction</option>
+                <option>Biography</option>
+                <option>Personal Development</option>
+                <option>Philosophy</option>
+                <option>Psychology</option>
+                <option>Religion</option>
+                <option>Politics</option>
+                <option>Business &amp; Economics</option>
+                <option>Programming</option>
+                <option>Computer Science</option>
+                <option>Mathematics</option>
+                <option>Suspense</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label
+              >Year
+              <input
+                type="number"
+                id="year"
+                placeholder="2024"
+                min="1000"
+                max="2099"
+              />
+            </label>
+            <label
+              >Pages
+              <input type="number" id="pages" placeholder="320" min="1" />
+            </label>
+          </div>
+          <div id="addMsg" class="form-msg"></div>
+          <div class="actions">
+            <button class="btn-secondary" id="clearForm">Clear</button>
+            <button class="btn-primary" id="addBookBtn">Add Book</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/Shared.js"></script>
+    <script src="../js/AddBook.js"></script>
+  </body>
+</html>
